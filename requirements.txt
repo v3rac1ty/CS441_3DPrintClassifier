@@ -14,3 +14,4 @@ huggingface_hub
 yt-dlp
 jupyter
 nbformat
+ultralytics==8.4.234   # YOLO26 classifier; install with --no-deps if opencv-python-headless is already there

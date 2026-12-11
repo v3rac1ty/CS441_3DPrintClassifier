@@ -17,11 +17,11 @@ NAMES = {"knn_pca": "KNN (PCA pixels)", "rf_hand": "Random forest (hand features
          "ft_layer2": "Fine-tuned ResNet-18 (to layer2)", "ft_layer3": "Fine-tuned ResNet-18 (to layer3)",
          "ft_full": "Fine-tuned ResNet-18 (full)", "anomaly": "Normal-change novelty model", "clip_zeroshot": "CLIP zero-shot (text prompts)", "clip_probe": "CLIP linear probe", "clip_temporal": "CLIP temporal probe",
          "m_clip_probe": "CLIP probe trained on Masamsa", "m_clip_probe_bambu": "CLIP probe on Masamsa + Bambu",
-         "m_ft_resnet": "ResNet-18 fine-tuned on Masamsa", "m_clip_knn": "CLIP kNN on Masamsa", "m_ensemble": "Ensemble: Masamsa+Bambu probe + zero-shot"}
+         "m_ft_resnet": "ResNet-18 fine-tuned on Masamsa", "m_clip_knn": "CLIP kNN on Masamsa", "m_yolo_cls": "YOLO26 classifier on Masamsa", "m_ensemble": "Ensemble: Masamsa+Bambu probe + zero-shot"}
 
 
 ORDER = ["knn_pca", "rf_hand", "probe", "probe_temporal", "anomaly", "clip_zeroshot", "clip_probe", "clip_temporal", "ft_layer2", "ft_layer3", "ft_full",
-         "m_clip_probe", "m_clip_probe_bambu", "m_clip_knn", "m_ft_resnet", "m_ensemble"]
+         "m_clip_probe", "m_clip_probe_bambu", "m_clip_knn", "m_ft_resnet", "m_yolo_cls", "m_ensemble"]
 
 
 def load_preds():
@@ -104,11 +104,11 @@ def plot_pr(y, P):
 
 def plot_ap_ci(ci):
     """figure 2: test AP with bootstrap CIs"""
-    fig, ax = plt.subplots(figsize=(6, 3.8))
+    fig, ax = plt.subplots(figsize=(7, 4.4))
     order = ci.sort_values("AP")
     ax.barh([NAMES.get(k, k) for k in order.model], order.AP,
             xerr=[order.AP - order.AP_lo, order.AP_hi - order.AP], color="#4C72B0", capsize=3)
-    ax.set_xlabel("test average precision (95% bootstrap CI over prints)"); fig.tight_layout()
+    ax.set_xlabel("test AP (95% bootstrap CI over prints)"); ax.set_xlim(0, 1); fig.tight_layout()
     return fig
 
 
@@ -149,7 +149,7 @@ def plot_confusion(cm, name):
 
 
 TRADEOFF_MODELS = ["rf_hand", "probe_temporal", "ft_layer2", "clip_zeroshot", "clip_probe",
-                   "m_clip_probe", "m_clip_probe_bambu", "m_ft_resnet", "m_ensemble"]
+                   "m_clip_probe", "m_clip_probe_bambu", "m_ft_resnet", "m_yolo_cls", "m_ensemble"]
 
 
 def print_tradeoff(P, prints, models=TRADEOFF_MODELS, m=3):

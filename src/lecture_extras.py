@@ -11,6 +11,7 @@
 # 2-5 are analysis only and were run after the main results, so I keep them out of Table 1.
 # usage: python src/lecture_extras.py          (everything)
 #        python src/lecture_extras.py domain   (only part 5, the t-SNE + separability)
+#        python src/lecture_extras.py types    (only part 4, after adding a model)
 import json
 import warnings
 warnings.filterwarnings("ignore", category=RuntimeWarning)
@@ -55,7 +56,8 @@ def boot_diff(y, group, a, b, n=2000, seed=0):
 
 
 def plot_by_type(bt):
-    show = ["rf_hand", "ft_full", "clip_zeroshot", "m_clip_probe", "m_clip_knn", "m_ft_resnet", "m_ensemble"]
+    show = [m for m in ["rf_hand", "ft_full", "clip_zeroshot", "m_clip_probe", "m_clip_knn", "m_ft_resnet", "m_yolo_cls", "m_ensemble"]
+            if m in set(bt.model)]
     fig, ax = plt.subplots(figsize=(7.5, 3.6))
     types = ["spaghetti", "bed_detachment"]
     w = 0.8 / len(show)
@@ -110,6 +112,23 @@ def save(fig, name):
     fig.savefig(RESULTS / f"{name}.png", dpi=150); plt.close(fig)
 
 
+def by_type(te_prints, y_te):
+    """part 4: detection and frame AP split by failure type, for every model"""
+    models = [m for m in ORDER if (PM / f"{m}_per_print.csv").exists()]
+    bt = []
+    for m in models:
+        pp = pd.read_csv(PM / f"{m}_per_print.csv").merge(te_prints[["print_id", "cls"]], on="print_id")
+        p = np.load(PM / f"{m}_preds.npz")["p"]
+        for c in sorted(te_prints.cls[te_prints.cls > 0].unique()):
+            sub = pp[pp.cls == c]
+            mask = (y_te == 0) | (y_te == c)
+            bt.append({"model": m, "failure_type": CLASSES[c], "n_prints": len(sub), "detected": int(sub.detected.sum()),
+                       "detect_rate": sub.detected.mean(), "frame_AP_vs_normal": average_precision_score(y_te[mask] == c, p[mask]),
+                       "chance_AP": (y_te[mask] == c).mean()})
+    bt = pd.DataFrame(bt); bt.to_csv(RESULTS / "test_by_failure_type.csv", index=False)
+    save(plot_by_type(bt), "fig_by_failure_type")
+
+
 def domain_gap(Eb, Em, Et, tr_ft, te_ft, idx):
     """part 5: t-SNE of the three image sources + how well a linear classifier can tell them apart"""
     rng = np.random.default_rng(1)
@@ -162,6 +181,9 @@ def main():
     y_te = te_ft.y.values
     if sys.argv[1:] == ["domain"]:
         domain_gap(Eb, Em, Et, tr_ft, te_ft, idx)
+        return
+    if sys.argv[1:] == ["types"]:
+        by_type(te_prints, y_te)
         return
 
     # ---------- 1. CLIP kNN trained on Masamsa ----------
@@ -227,19 +249,7 @@ def main():
     save(plot_learning_curve(lc, pd.read_csv(RESULTS / "test_results_all.csv").set_index("model").test_AP), "fig_learning_curve")
 
     # ---------- 4. results by failure type ----------
-    models = [m for m in ORDER if (PM / f"{m}_per_print.csv").exists()]
-    bt = []
-    for m in models:
-        pp = pd.read_csv(PM / f"{m}_per_print.csv").merge(te_prints[["print_id", "cls"]], on="print_id")
-        p = np.load(PM / f"{m}_preds.npz")["p"]
-        for c in sorted(te_prints.cls[te_prints.cls > 0].unique()):
-            sub = pp[pp.cls == c]
-            mask = (y_te == 0) | (y_te == c)
-            bt.append({"model": m, "failure_type": CLASSES[c], "n_prints": len(sub), "detected": int(sub.detected.sum()),
-                       "detect_rate": sub.detected.mean(), "frame_AP_vs_normal": average_precision_score(y_te[mask] == c, p[mask]),
-                       "chance_AP": (y_te[mask] == c).mean()})
-    bt = pd.DataFrame(bt); bt.to_csv(RESULTS / "test_by_failure_type.csv", index=False)
-    save(plot_by_type(bt), "fig_by_failure_type")
+    by_type(te_prints, y_te)
 
     # ---------- 5. domain gap ----------
     domain_gap(Eb, Em, Et, tr_ft, te_ft, idx)

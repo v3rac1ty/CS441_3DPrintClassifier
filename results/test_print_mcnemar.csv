@@ -13,6 +13,7 @@ knn_pca,m_clip_probe,3,15,0.007537841796875
 knn_pca,m_clip_probe_bambu,3,14,0.012725830078125
 knn_pca,m_clip_knn,4,13,0.049041748046875
 knn_pca,m_ft_resnet,0,14,0.0001220703125
+knn_pca,m_yolo_cls,1,4,0.375
 knn_pca,m_ensemble,1,16,0.000274658203125
 rf_hand,probe,2,4,0.6875
 rf_hand,probe_temporal,2,6,0.2890625
@@ -27,6 +28,7 @@ rf_hand,m_clip_probe,3,14,0.012725830078125
 rf_hand,m_clip_probe_bambu,1,11,0.00634765625
 rf_hand,m_clip_knn,4,12,0.076812744140625
 rf_hand,m_ft_resnet,0,13,0.000244140625
+rf_hand,m_yolo_cls,0,2,0.5
 rf_hand,m_ensemble,0,14,0.0001220703125
 probe,probe_temporal,1,3,0.625
 probe,anomaly,5,6,1.0
@@ -40,6 +42,7 @@ probe,m_clip_probe,3,12,0.03515625
 probe,m_clip_probe_bambu,3,11,0.057373046875
 probe,m_clip_knn,6,12,0.237884521484375
 probe,m_ft_resnet,0,11,0.0009765625
+probe,m_yolo_cls,3,3,1.0
 probe,m_ensemble,2,14,0.004180908203125
 probe_temporal,anomaly,6,5,1.0
 probe_temporal,clip_zeroshot,12,9,0.6636238098144531
@@ -52,6 +55,7 @@ probe_temporal,m_clip_probe,5,12,0.143463134765625
 probe_temporal,m_clip_probe_bambu,5,11,0.210113525390625
 probe_temporal,m_clip_knn,9,13,0.5234670639038086
 probe_temporal,m_ft_resnet,2,11,0.0224609375
+probe_temporal,m_yolo_cls,5,3,0.7265625
 probe_temporal,m_ensemble,4,14,0.0308837890625
 anomaly,clip_zeroshot,8,6,0.79052734375
 anomaly,clip_probe,8,5,0.5810546875
@@ -63,6 +67,7 @@ anomaly,m_clip_probe,4,12,0.076812744140625
 anomaly,m_clip_probe_bambu,5,12,0.143463134765625
 anomaly,m_clip_knn,5,10,0.30175781249999994
 anomaly,m_ft_resnet,2,12,0.012939453125
+anomaly,m_yolo_cls,4,3,1.0
 anomaly,m_ensemble,2,13,0.00738525390625
 clip_zeroshot,clip_probe,8,7,1.0
 clip_zeroshot,clip_temporal,8,7,1.0
@@ -73,6 +78,7 @@ clip_zeroshot,m_clip_probe,5,15,0.04138946533203125
 clip_zeroshot,m_clip_probe_bambu,5,14,0.063568115234375
 clip_zeroshot,m_clip_knn,2,9,0.0654296875
 clip_zeroshot,m_ft_resnet,2,14,0.004180908203125
+clip_zeroshot,m_yolo_cls,7,8,1.0
 clip_zeroshot,m_ensemble,3,16,0.004425048828125
 clip_probe,clip_temporal,2,2,1.0
 clip_probe,ft_layer2,3,7,0.34375
@@ -82,6 +88,7 @@ clip_probe,m_clip_probe,4,15,0.0192108154296875
 clip_probe,m_clip_probe_bambu,1,11,0.00634765625
 clip_probe,m_clip_knn,4,12,0.076812744140625
 clip_probe,m_ft_resnet,1,14,0.0009765625
+clip_probe,m_yolo_cls,3,5,0.7265625
 clip_probe,m_ensemble,0,14,0.0001220703125
 clip_temporal,ft_layer2,2,6,0.2890625
 clip_temporal,ft_layer3,7,7,1.0
@@ -90,6 +97,7 @@ clip_temporal,m_clip_probe,2,13,0.00738525390625
 clip_temporal,m_clip_probe_bambu,0,10,0.001953125
 clip_temporal,m_clip_knn,4,12,0.076812744140625
 clip_temporal,m_ft_resnet,1,14,0.0009765625
+clip_temporal,m_yolo_cls,3,5,0.7265625
 clip_temporal,m_ensemble,0,14,0.0001220703125
 ft_layer2,ft_layer3,7,3,0.34375
 ft_layer2,ft_full,10,6,0.454498291015625
@@ -97,25 +105,33 @@ ft_layer2,m_clip_probe,5,12,0.143463134765625
 ft_layer2,m_clip_probe_bambu,4,10,0.1795654296875
 ft_layer2,m_clip_knn,5,9,0.4239501953125
 ft_layer2,m_ft_resnet,2,11,0.0224609375
+ft_layer2,m_yolo_cls,3,1,0.625
 ft_layer2,m_ensemble,4,14,0.0308837890625
 ft_layer3,ft_full,6,6,1.0
 ft_layer3,m_clip_probe,5,16,0.02660369873046875
 ft_layer3,m_clip_probe_bambu,4,14,0.0308837890625
 ft_layer3,m_clip_knn,5,13,0.09625244140625
 ft_layer3,m_ft_resnet,2,15,0.002349853515625
+ft_layer3,m_yolo_cls,4,6,0.75390625
 ft_layer3,m_ensemble,4,18,0.004343509674072266
 ft_full,m_clip_probe,4,15,0.0192108154296875
 ft_full,m_clip_probe_bambu,4,14,0.0308837890625
 ft_full,m_clip_knn,5,13,0.09625244140625
 ft_full,m_ft_resnet,5,18,0.010622024536132812
+ft_full,m_yolo_cls,7,9,0.803619384765625
 ft_full,m_ensemble,4,18,0.004343509674072266
 m_clip_probe,m_clip_probe_bambu,5,4,1.0
 m_clip_probe,m_clip_knn,9,6,0.6072387695312499
 m_clip_probe,m_ft_resnet,5,7,0.7744140625
+m_clip_probe,m_yolo_cls,13,4,0.049041748046875
 m_clip_probe,m_ensemble,4,7,0.548828125
 m_clip_probe_bambu,m_clip_knn,7,5,0.7744140625
 m_clip_probe_bambu,m_ft_resnet,2,5,0.453125
+m_clip_probe_bambu,m_yolo_cls,11,3,0.057373046875
 m_clip_probe_bambu,m_ensemble,3,7,0.34375
 m_clip_knn,m_ft_resnet,4,9,0.266845703125
+m_clip_knn,m_yolo_cls,10,4,0.1795654296875
 m_clip_knn,m_ensemble,4,10,0.1795654296875
+m_ft_resnet,m_yolo_cls,11,0,0.0009765625
 m_ft_resnet,m_ensemble,5,6,1.0
+m_yolo_cls,m_ensemble,2,14,0.004180908203125

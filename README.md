@@ -20,9 +20,10 @@ See [DATA_CARD.md](DATA_CARD.md) for the data, [MODEL_CARD.md](MODEL_CARD.md) fo
 | CLIP probe | Masamsa | 0.79 [0.61, 0.91] | 13 / 23 | 4 / 14 |
 | Fine-tuned ResNet-18 | Masamsa | 0.80 [0.65, 0.90] | 11 / 23 | 0 / 14 |
 | CLIP kNN | Masamsa | 0.65 [0.47, 0.78] | 10 / 23 | 4 / 14 |
+| YOLO26n classifier | Masamsa | 0.40 [0.28, 0.58] | 0 / 23 | 0 / 14 |
 | Ensemble (CLIP probe + zero-shot) | Masamsa + Bambu | 0.81 [0.67, 0.91] | 14 / 23 | 2 / 14 |
 
-The full table (16 models), significance tests and figures are in `results/`. Extra analyses (moving median vs mean
+The full table (17 models), significance tests and figures are in `results/`. Extra analyses (moving median vs mean
 smoothing, learning curve, results by failure type, t-SNE of the domain gap) are in `results/extras/` and `results/fig_*`.
 
 ## Setup
@@ -46,6 +47,7 @@ python src/experiments.py                        # baselines, probes, novelty mo
 python src/finetune.py                           # fine-tuned ResNet-18 at 3 depths
 python src/build_binary_dataset.py               # download + leak-free re-split of Masamsa (parquets in data/hf_binary_raw)
 python src/train_masamsa.py                      # models trained on Masamsa
+python src/train_yolo.py                         # YOLO26 classifier on Masamsa (needs: pip install --no-deps ultralytics)
 python src/lecture_extras.py                     # CLIP kNN, smoothing ablation, learning curve, per-type results, t-SNE
 python src/masamsa_types.py                      # summary of my failure-type labels for the Masamsa images
 python src/analysis.py                           # bootstrap CIs, McNemar, figures

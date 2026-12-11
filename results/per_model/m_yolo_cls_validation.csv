@@ -1,0 +1,3 @@
+model,size,val_AP
+m_yolo_cls,n,0.9903407488051993
+m_yolo_cls,s,0.986528790954533

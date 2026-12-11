@@ -1,0 +1,2 @@
+model,hp,thr,m,fa_budget_met_on_val,val_AP,val_detect,val_fa_per_print,test_AP,test_precision,test_recall,test_f1,test_n_prints,test_n_failed,test_detect_rate,test_false_alarms_per_print,test_false_alarm_rate_normal,test_median_delay_frames,test_median_delay_frac,masamsa_test_AP
+m_yolo_cls,"{""model"": ""yolo26n-cls"", ""win"": 15, ""smooth"": ""mean""}",0.95,1,True,0.9903407488051993,0.0,0.008450704225352112,0.4017595719984217,0.0,0.0,0.0,37,23,0.0,0.0,0.0,,,0.984539505331191

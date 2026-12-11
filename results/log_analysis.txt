@@ -14,7 +14,8 @@
 12  m_clip_probe_bambu  0.705767  0.485094  0.862842
 13          m_clip_knn  0.648990  0.468431  0.781293
 14         m_ft_resnet  0.804981  0.646287  0.904056
-15          m_ensemble  0.811916  0.674554  0.911759
+15          m_yolo_cls  0.401760  0.277972  0.576902
+16          m_ensemble  0.811916  0.674554  0.911759
                 model_a             model_b   AP_diff        lo        hi  p_value
 0               knn_pca             rf_hand -0.053602 -0.176536  0.035719    0.303
 1               knn_pca               probe -0.178363 -0.320496 -0.045940    0.010
@@ -30,112 +31,204 @@
 11              knn_pca  m_clip_probe_bambu -0.450144 -0.608948 -0.277363    0.000
 12              knn_pca          m_clip_knn -0.395136 -0.535186 -0.243149    0.000
 13              knn_pca         m_ft_resnet -0.550146 -0.668752 -0.421293    0.000
-14              knn_pca          m_ensemble -0.557865 -0.682495 -0.432674    0.000
-15              rf_hand               probe -0.124761 -0.234120 -0.018180    0.018
-16              rf_hand      probe_temporal -0.140076 -0.284914  0.000883    0.052
-17              rf_hand             anomaly -0.005079 -0.112650  0.123150    0.884
-18              rf_hand       clip_zeroshot -0.395853 -0.585045 -0.197306    0.000
-19              rf_hand          clip_probe -0.203544 -0.359835 -0.061273    0.009
-20              rf_hand       clip_temporal -0.190320 -0.341504 -0.052152    0.011
-21              rf_hand           ft_layer2 -0.122752 -0.362894  0.105133    0.345
-22              rf_hand           ft_layer3 -0.153499 -0.354500  0.025347    0.106
-23              rf_hand             ft_full -0.348019 -0.538341 -0.164809    0.000
-24              rf_hand        m_clip_probe -0.483767 -0.647309 -0.302946    0.000
-25              rf_hand  m_clip_probe_bambu -0.396542 -0.583640 -0.204780    0.000
-26              rf_hand          m_clip_knn -0.341534 -0.506157 -0.157755    0.001
-27              rf_hand         m_ft_resnet -0.496543 -0.652792 -0.329980    0.000
-28              rf_hand          m_ensemble -0.504263 -0.658487 -0.350067    0.000
-29                probe      probe_temporal -0.015315 -0.092134  0.055566    0.700
-30                probe             anomaly  0.119682 -0.012248  0.258183    0.076
-31                probe       clip_zeroshot -0.271091 -0.467161 -0.070533    0.012
-32                probe          clip_probe -0.078783 -0.235144  0.067121    0.317
-33                probe       clip_temporal -0.065559 -0.195124  0.060927    0.319
-34                probe           ft_layer2  0.002010 -0.216383  0.221451    0.999
-35                probe           ft_layer3 -0.028738 -0.196963  0.142524    0.747
-36                probe             ft_full -0.223258 -0.387814 -0.068822    0.003
-37                probe        m_clip_probe -0.359006 -0.505034 -0.211554    0.000
-38                probe  m_clip_probe_bambu -0.271781 -0.441997 -0.078953    0.005
-39                probe          m_clip_knn -0.216773 -0.379969 -0.042150    0.020
-40                probe         m_ft_resnet -0.371782 -0.523738 -0.231887    0.000
-41                probe          m_ensemble -0.379502 -0.532476 -0.227304    0.000
-42       probe_temporal             anomaly  0.134997 -0.004189  0.287587    0.060
-43       probe_temporal       clip_zeroshot -0.255777 -0.458955 -0.056240    0.015
-44       probe_temporal          clip_probe -0.063468 -0.219545  0.081292    0.447
-45       probe_temporal       clip_temporal -0.050244 -0.185036  0.088361    0.478
-46       probe_temporal           ft_layer2  0.017324 -0.197506  0.238218    0.894
-47       probe_temporal           ft_layer3 -0.013423 -0.171787  0.147725    0.862
-48       probe_temporal             ft_full -0.207943 -0.366867 -0.055398    0.003
-49       probe_temporal        m_clip_probe -0.343691 -0.497167 -0.189299    0.000
-50       probe_temporal  m_clip_probe_bambu -0.256466 -0.419907 -0.079197    0.001
-51       probe_temporal          m_clip_knn -0.201458 -0.373127 -0.017337    0.029
-52       probe_temporal         m_ft_resnet -0.356468 -0.520940 -0.197384    0.000
-53       probe_temporal          m_ensemble -0.364187 -0.525980 -0.208057    0.000
-54              anomaly       clip_zeroshot -0.390774 -0.550738 -0.214927    0.000
-55              anomaly          clip_probe -0.198465 -0.359469 -0.046493    0.010
-56              anomaly       clip_temporal -0.185241 -0.331328 -0.051624    0.010
-57              anomaly           ft_layer2 -0.117673 -0.321577  0.102101    0.332
-58              anomaly           ft_layer3 -0.148420 -0.330007  0.023277    0.086
-59              anomaly             ft_full -0.342940 -0.498730 -0.176400    0.000
-60              anomaly        m_clip_probe -0.478688 -0.607288 -0.328768    0.000
-61              anomaly  m_clip_probe_bambu -0.391463 -0.542469 -0.217174    0.000
-62              anomaly          m_clip_knn -0.336455 -0.467656 -0.200680    0.001
-63              anomaly         m_ft_resnet -0.491465 -0.612077 -0.365261    0.000
-64              anomaly          m_ensemble -0.499184 -0.623395 -0.377245    0.000
-65        clip_zeroshot          clip_probe  0.192309 -0.015885  0.401375    0.076
-66        clip_zeroshot       clip_temporal  0.205533  0.013027  0.388416    0.032
-67        clip_zeroshot           ft_layer2  0.273101  0.071934  0.511800    0.007
-68        clip_zeroshot           ft_layer3  0.242353  0.058282  0.429368    0.006
-69        clip_zeroshot             ft_full  0.047833 -0.122647  0.223409    0.601
-70        clip_zeroshot        m_clip_probe -0.087914 -0.260629  0.062348    0.265
-71        clip_zeroshot  m_clip_probe_bambu -0.000690 -0.180301  0.187647    0.994
-72        clip_zeroshot          m_clip_knn  0.054319 -0.078499  0.185697    0.420
-73        clip_zeroshot         m_ft_resnet -0.100691 -0.273480  0.050638    0.211
-74        clip_zeroshot          m_ensemble -0.108410 -0.233403 -0.011245    0.030
-75           clip_probe       clip_temporal  0.013224 -0.059312  0.096876    0.786
-76           clip_probe           ft_layer2  0.080792 -0.132127  0.302754    0.491
-77           clip_probe           ft_layer3  0.050044 -0.079716  0.195076    0.493
-78           clip_probe             ft_full -0.144476 -0.314897  0.017801    0.086
-79           clip_probe        m_clip_probe -0.280223 -0.467163 -0.110224    0.002
-80           clip_probe  m_clip_probe_bambu -0.192998 -0.288760 -0.101647    0.000
-81           clip_probe          m_clip_knn -0.137990 -0.305391  0.023385    0.095
-82           clip_probe         m_ft_resnet -0.293000 -0.475716 -0.126565    0.000
-83           clip_probe          m_ensemble -0.300719 -0.457307 -0.144730    0.000
-84        clip_temporal           ft_layer2  0.067568 -0.142346  0.302920    0.601
-85        clip_temporal           ft_layer3  0.036821 -0.099289  0.176236    0.600
-86        clip_temporal             ft_full -0.157699 -0.315144 -0.009882    0.037
-87        clip_temporal        m_clip_probe -0.293447 -0.456171 -0.146126    0.001
-88        clip_temporal  m_clip_probe_bambu -0.206222 -0.314321 -0.091527    0.000
-89        clip_temporal          m_clip_knn -0.151214 -0.299306  0.001546    0.053
-90        clip_temporal         m_ft_resnet -0.306224 -0.467839 -0.150296    0.000
-91        clip_temporal          m_ensemble -0.313943 -0.457724 -0.175208    0.000
-92            ft_layer2           ft_layer3 -0.030748 -0.247647  0.156502    0.793
-93            ft_layer2             ft_full -0.225268 -0.419003 -0.061626    0.006
-94            ft_layer2        m_clip_probe -0.361015 -0.593922 -0.162497    0.000
-95            ft_layer2  m_clip_probe_bambu -0.273791 -0.488297 -0.075789    0.005
-96            ft_layer2          m_clip_knn -0.218782 -0.453762 -0.008691    0.038
-97            ft_layer2         m_ft_resnet -0.373792 -0.584916 -0.193653    0.000
-98            ft_layer2          m_ensemble -0.381511 -0.604193 -0.183345    0.000
-99            ft_layer3             ft_full -0.194520 -0.332746 -0.072607    0.000
-100           ft_layer3        m_clip_probe -0.330268 -0.519151 -0.149982    0.000
-101           ft_layer3  m_clip_probe_bambu -0.243043 -0.404748 -0.096137    0.001
-102           ft_layer3          m_clip_knn -0.188035 -0.362071 -0.012196    0.031
-103           ft_layer3         m_ft_resnet -0.343044 -0.536835 -0.153574    0.001
-104           ft_layer3          m_ensemble -0.350763 -0.521570 -0.184223    0.000
-105             ft_full        m_clip_probe -0.135748 -0.319462  0.023733    0.107
-106             ft_full  m_clip_probe_bambu -0.048523 -0.204900  0.116034    0.511
-107             ft_full          m_clip_knn  0.006485 -0.144558  0.152522    0.918
-108             ft_full         m_ft_resnet -0.148524 -0.319673  0.016803    0.074
-109             ft_full          m_ensemble -0.156243 -0.313420 -0.020702    0.028
-110        m_clip_probe  m_clip_probe_bambu  0.087225 -0.051041  0.245868    0.203
-111        m_clip_probe          m_clip_knn  0.142233  0.016429  0.270382    0.032
-112        m_clip_probe         m_ft_resnet -0.012777 -0.106481  0.067865    0.794
-113        m_clip_probe          m_ensemble -0.020496 -0.124736  0.064741    0.680
-114  m_clip_probe_bambu          m_clip_knn  0.055008 -0.093237  0.180760    0.423
-115  m_clip_probe_bambu         m_ft_resnet -0.100001 -0.266634  0.033006    0.157
-116  m_clip_probe_bambu          m_ensemble -0.107721 -0.243856  0.005920    0.065
-117          m_clip_knn         m_ft_resnet -0.155010 -0.292551 -0.035477    0.016
-118          m_clip_knn          m_ensemble -0.162729 -0.274741 -0.070409    0.000
-119         m_ft_resnet          m_ensemble -0.007719 -0.111010  0.081138    0.908C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+14              knn_pca          m_yolo_cls -0.162525 -0.306030 -0.042734    0.012
+15              knn_pca          m_ensemble -0.557865 -0.682495 -0.432674    0.000
+16              rf_hand               probe -0.124761 -0.234120 -0.018180    0.018
+17              rf_hand      probe_temporal -0.140076 -0.284914  0.000883    0.052
+18              rf_hand             anomaly -0.005079 -0.112650  0.123150    0.884
+19              rf_hand       clip_zeroshot -0.395853 -0.585045 -0.197306    0.000
+20              rf_hand          clip_probe -0.203544 -0.359835 -0.061273    0.009
+21              rf_hand       clip_temporal -0.190320 -0.341504 -0.052152    0.011
+22              rf_hand           ft_layer2 -0.122752 -0.362894  0.105133    0.345
+23              rf_hand           ft_layer3 -0.153499 -0.354500  0.025347    0.106
+24              rf_hand             ft_full -0.348019 -0.538341 -0.164809    0.000
+25              rf_hand        m_clip_probe -0.483767 -0.647309 -0.302946    0.000
+26              rf_hand  m_clip_probe_bambu -0.396542 -0.583640 -0.204780    0.000
+27              rf_hand          m_clip_knn -0.341534 -0.506157 -0.157755    0.001
+28              rf_hand         m_ft_resnet -0.496543 -0.652792 -0.329980    0.000
+29              rf_hand          m_yolo_cls -0.108923 -0.275835  0.046634    0.179
+30              rf_hand          m_ensemble -0.504263 -0.658487 -0.350067    0.000
+31                probe      probe_temporal -0.015315 -0.092134  0.055566    0.700
+32                probe             anomaly  0.119682 -0.012248  0.258183    0.076
+33                probe       clip_zeroshot -0.271091 -0.467161 -0.070533    0.012
+34                probe          clip_probe -0.078783 -0.235144  0.067121    0.317
+35                probe       clip_temporal -0.065559 -0.195124  0.060927    0.319
+36                probe           ft_layer2  0.002010 -0.216383  0.221451    0.999
+37                probe           ft_layer3 -0.028738 -0.196963  0.142524    0.747
+38                probe             ft_full -0.223258 -0.387814 -0.068822    0.003
+39                probe        m_clip_probe -0.359006 -0.505034 -0.211554    0.000
+40                probe  m_clip_probe_bambu -0.271781 -0.441997 -0.078953    0.005
+41                probe          m_clip_knn -0.216773 -0.379969 -0.042150    0.020
+42                probe         m_ft_resnet -0.371782 -0.523738 -0.231887    0.000
+43                probe          m_yolo_cls  0.015838 -0.165082  0.177620    0.811
+44                probe          m_ensemble -0.379502 -0.532476 -0.227304    0.000
+45       probe_temporal             anomaly  0.134997 -0.004189  0.287587    0.060
+46       probe_temporal       clip_zeroshot -0.255777 -0.458955 -0.056240    0.015
+47       probe_temporal          clip_probe -0.063468 -0.219545  0.081292    0.447
+48       probe_temporal       clip_temporal -0.050244 -0.185036  0.088361    0.478
+49       probe_temporal           ft_layer2  0.017324 -0.197506  0.238218    0.894
+50       probe_temporal           ft_layer3 -0.013423 -0.171787  0.147725    0.862
+51       probe_temporal             ft_full -0.207943 -0.366867 -0.055398    0.003
+52       probe_temporal        m_clip_probe -0.343691 -0.497167 -0.189299    0.000
+53       probe_temporal  m_clip_probe_bambu -0.256466 -0.419907 -0.079197    0.001
+54       probe_temporal          m_clip_knn -0.201458 -0.373127 -0.017337    0.029
+55       probe_temporal         m_ft_resnet -0.356468 -0.520940 -0.197384    0.000
+56       probe_temporal          m_yolo_cls  0.031153 -0.167972  0.210063    0.724
+57       probe_temporal          m_ensemble -0.364187 -0.525980 -0.208057    0.000
+58              anomaly       clip_zeroshot -0.390774 -0.550738 -0.214927    0.000
+59              anomaly          clip_probe -0.198465 -0.359469 -0.046493    0.010
+60              anomaly       clip_temporal -0.185241 -0.331328 -0.051624    0.010
+61              anomaly           ft_layer2 -0.117673 -0.321577  0.102101    0.332
+62              anomaly           ft_layer3 -0.148420 -0.330007  0.023277    0.086
+63              anomaly             ft_full -0.342940 -0.498730 -0.176400    0.000
+64              anomaly        m_clip_probe -0.478688 -0.607288 -0.328768    0.000
+65              anomaly  m_clip_probe_bambu -0.391463 -0.542469 -0.217174    0.000
+66              anomaly          m_clip_knn -0.336455 -0.467656 -0.200680    0.001
+67              anomaly         m_ft_resnet -0.491465 -0.612077 -0.365261    0.000
+68              anomaly          m_yolo_cls -0.103844 -0.246066  0.013301    0.094
+69              anomaly          m_ensemble -0.499184 -0.623395 -0.377245    0.000
+70        clip_zeroshot          clip_probe  0.192309 -0.015885  0.401375    0.076
+71        clip_zeroshot       clip_temporal  0.205533  0.013027  0.388416    0.032
+72        clip_zeroshot           ft_layer2  0.273101  0.071934  0.511800    0.007
+73        clip_zeroshot           ft_layer3  0.242353  0.058282  0.429368    0.006
+74        clip_zeroshot             ft_full  0.047833 -0.122647  0.223409    0.601
+75        clip_zeroshot        m_clip_probe -0.087914 -0.260629  0.062348    0.265
+76        clip_zeroshot  m_clip_probe_bambu -0.000690 -0.180301  0.187647    0.994
+77        clip_zeroshot          m_clip_knn  0.054319 -0.078499  0.185697    0.420
+78        clip_zeroshot         m_ft_resnet -0.100691 -0.273480  0.050638    0.211
+79        clip_zeroshot          m_yolo_cls  0.286930  0.067291  0.479805    0.008
+80        clip_zeroshot          m_ensemble -0.108410 -0.233403 -0.011245    0.030
+81           clip_probe       clip_temporal  0.013224 -0.059312  0.096876    0.786
+82           clip_probe           ft_layer2  0.080792 -0.132127  0.302754    0.491
+83           clip_probe           ft_layer3  0.050044 -0.079716  0.195076    0.493
+84           clip_probe             ft_full -0.144476 -0.314897  0.017801    0.086
+85           clip_probe        m_clip_probe -0.280223 -0.467163 -0.110224    0.002
+86           clip_probe  m_clip_probe_bambu -0.192998 -0.288760 -0.101647    0.000
+87           clip_probe          m_clip_knn -0.137990 -0.305391  0.023385    0.095
+88           clip_probe         m_ft_resnet -0.293000 -0.475716 -0.126565    0.000
+89           clip_probe          m_yolo_cls  0.094621 -0.100078  0.286544    0.349
+90           clip_probe          m_ensemble -0.300719 -0.457307 -0.144730    0.000
+91        clip_temporal           ft_layer2  0.067568 -0.142346  0.302920    0.601
+92        clip_temporal           ft_layer3  0.036821 -0.099289  0.176236    0.600
+93        clip_temporal             ft_full -0.157699 -0.315144 -0.009882    0.037
+94        clip_temporal        m_clip_probe -0.293447 -0.456171 -0.146126    0.001
+95        clip_temporal  m_clip_probe_bambu -0.206222 -0.314321 -0.091527    0.000
+96        clip_temporal          m_clip_knn -0.151214 -0.299306  0.001546    0.053
+97        clip_temporal         m_ft_resnet -0.306224 -0.467839 -0.150296    0.000
+98        clip_temporal          m_yolo_cls  0.081397 -0.108043  0.257488    0.385
+99        clip_temporal          m_ensemble -0.313943 -0.457724 -0.175208    0.000
+100           ft_layer2           ft_layer3 -0.030748 -0.247647  0.156502    0.793
+101           ft_layer2             ft_full -0.225268 -0.419003 -0.061626    0.006
+102           ft_layer2        m_clip_probe -0.361015 -0.593922 -0.162497    0.000
+103           ft_layer2  m_clip_probe_bambu -0.273791 -0.488297 -0.075789    0.005
+104           ft_layer2          m_clip_knn -0.218782 -0.453762 -0.008691    0.038
+105           ft_layer2         m_ft_resnet -0.373792 -0.584916 -0.193653    0.000
+106           ft_layer2          m_yolo_cls  0.013828 -0.234388  0.251889    0.887
+107           ft_layer2          m_ensemble -0.381511 -0.604193 -0.183345    0.000
+108           ft_layer3             ft_full -0.194520 -0.332746 -0.072607    0.000
+109           ft_layer3        m_clip_probe -0.330268 -0.519151 -0.149982    0.000
+110           ft_layer3  m_clip_probe_bambu -0.243043 -0.404748 -0.096137    0.001
+111           ft_layer3          m_clip_knn -0.188035 -0.362071 -0.012196    0.031
+112           ft_layer3         m_ft_resnet -0.343044 -0.536835 -0.153574    0.001
+113           ft_layer3          m_yolo_cls  0.044576 -0.184745  0.272239    0.689
+114           ft_layer3          m_ensemble -0.350763 -0.521570 -0.184223    0.000
+115             ft_full        m_clip_probe -0.135748 -0.319462  0.023733    0.107
+116             ft_full  m_clip_probe_bambu -0.048523 -0.204900  0.116034    0.511
+117             ft_full          m_clip_knn  0.006485 -0.144558  0.152522    0.918
+118             ft_full         m_ft_resnet -0.148524 -0.319673  0.016803    0.074
+119             ft_full          m_yolo_cls  0.239096  0.014119  0.438216    0.041
+120             ft_full          m_ensemble -0.156243 -0.313420 -0.020702    0.028
+121        m_clip_probe  m_clip_probe_bambu  0.087225 -0.051041  0.245868    0.203
+122        m_clip_probe          m_clip_knn  0.142233  0.016429  0.270382    0.032
+123        m_clip_probe         m_ft_resnet -0.012777 -0.106481  0.067865    0.794
+124        m_clip_probe          m_yolo_cls  0.374844  0.204229  0.521584    0.000
+125        m_clip_probe          m_ensemble -0.020496 -0.124736  0.064741    0.680
+126  m_clip_probe_bambu          m_clip_knn  0.055008 -0.093237  0.180760    0.423
+127  m_clip_probe_bambu         m_ft_resnet -0.100001 -0.266634  0.033006    0.157
+128  m_clip_probe_bambu          m_yolo_cls  0.287619  0.097867  0.465010    0.003
+129  m_clip_probe_bambu          m_ensemble -0.107721 -0.243856  0.005920    0.065
+130          m_clip_knn         m_ft_resnet -0.155010 -0.292551 -0.035477    0.016
+131          m_clip_knn          m_yolo_cls  0.232611  0.085367  0.368609    0.003
+132          m_clip_knn          m_ensemble -0.162729 -0.274741 -0.070409    0.000
+133         m_ft_resnet          m_yolo_cls  0.387620  0.234030  0.522237    0.000
+134         m_ft_resnet          m_ensemble -0.007719 -0.111010  0.081138    0.908
+135          m_yolo_cls          m_ensemble -0.395340 -0.552232 -0.229468    0.000C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
   return np.nanmean(a, axis, out=out, keepdims=keepdims)
 C:\Users\rishi\Downloads\CS441_FinalProject\.venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
   return np.nanmean(a, axis, out=out, keepdims=keepdims)
