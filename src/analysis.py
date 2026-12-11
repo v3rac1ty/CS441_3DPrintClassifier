@@ -4,11 +4,13 @@ import json
 import numpy as np
 import pandas as pd
 import matplotlib
-matplotlib.use("Agg")
+if __name__ == "__main__":
+    matplotlib.use("Agg")   # no window when run as a script; the notebook shows the figures inline
 import matplotlib.pyplot as plt
 from sklearn.metrics import average_precision_score, precision_recall_curve
 from data import load_prints
 from config import RESULTS, CLASSES
+from metrics import print_level, summarize_prints
 
 NAMES = {"knn_pca": "KNN (PCA pixels)", "rf_hand": "Random forest (hand features)",
          "probe": "ResNet-18 linear probe", "probe_temporal": "ResNet-18 temporal probe",
@@ -85,6 +87,99 @@ def mcnemar_prints(per_print, a, b):
     return n01, n10, p
 
 
+# ---------- figures (each returns a matplotlib figure so the notebook can draw them inline) ----------
+
+def plot_pr(y, P):
+    """figure 1: precision-recall curves on the test set"""
+    fig, ax = plt.subplots(figsize=(7, 5.5))
+    ax.set_prop_cycle(color=plt.cm.tab20(np.linspace(0, 1, 20)))
+    for k in P:
+        pr, rc, _ = precision_recall_curve(y > 0, P[k])
+        ax.plot(rc, pr, label=f"{NAMES.get(k, k)} (AP={average_precision_score(y > 0, P[k]):.2f})")
+    ax.axhline((y > 0).mean(), color="gray", ls="--", lw=1, label="chance")
+    ax.set_xlabel("recall (failure frames)"); ax.set_ylabel("precision"); ax.set_title("Test set precision-recall (frame level)")
+    ax.legend(fontsize=7); fig.tight_layout()
+    return fig
+
+
+def plot_ap_ci(ci):
+    """figure 2: test AP with bootstrap CIs"""
+    fig, ax = plt.subplots(figsize=(6, 3.8))
+    order = ci.sort_values("AP")
+    ax.barh([NAMES.get(k, k) for k in order.model], order.AP,
+            xerr=[order.AP - order.AP_lo, order.AP_hi - order.AP], color="#4C72B0", capsize=3)
+    ax.set_xlabel("test average precision (95% bootstrap CI over prints)"); fig.tight_layout()
+    return fig
+
+
+def split_prints(p, prints):
+    start = np.cumsum([0] + list(prints.n_frames))
+    return [p[start[g]:start[g + 1]] for g in range(len(prints))]
+
+
+def plot_timelines(p, name, thr, prints):
+    """figure 4: failure probability over time for a few test prints"""
+    show = list(prints[prints.cls > 0].print_id[:4]) + list(prints[prints.cls == 0].print_id[:2])
+    per = split_prints(p, prints)
+    fig, axes = plt.subplots(2, 3, figsize=(10, 5), sharey=True)
+    for ax, pid in zip(axes.ravel(), show):
+        g = prints.index[prints.print_id == pid][0]
+        ax.plot(per[g], lw=1); ax.axhline(thr, color="r", ls=":", lw=1)
+        fs = prints.failure_start[g]
+        if fs >= 0:
+            ax.axvline(fs, color="k", ls="--", lw=1)
+        ax.set_title(f"{pid} ({CLASSES[prints.cls[g]]})", fontsize=9); ax.set_ylim(0, 1)
+    fig.supxlabel("frame (≈ layer)"); fig.supylabel("p(failure)")
+    fig.suptitle(f"{NAMES.get(name, name)}: dashed = labeled failure start, dotted = alarm threshold", fontsize=9)
+    fig.tight_layout()
+    return fig
+
+
+def plot_confusion(cm, name):
+    """confusion matrix of failure TYPE predictions (frames)"""
+    fig, ax = plt.subplots(figsize=(4.5, 4))
+    ax.imshow(cm / np.maximum(cm.sum(1, keepdims=True), 1), cmap="Blues", vmin=0, vmax=1)
+    for i in range(5):
+        for j in range(5):
+            ax.text(j, i, int(cm[i, j]), ha="center", va="center", fontsize=8)
+    ax.set_xticks(range(5), CLASSES, rotation=45, ha="right", fontsize=8); ax.set_yticks(range(5), CLASSES, fontsize=8)
+    ax.set_xlabel("predicted"); ax.set_ylabel("true"); ax.set_title(f"{NAMES.get(name, name)} (frames)", fontsize=9)
+    fig.tight_layout()
+    return fig
+
+
+TRADEOFF_MODELS = ["rf_hand", "probe_temporal", "ft_layer2", "clip_zeroshot", "clip_probe",
+                   "m_clip_probe", "m_clip_probe_bambu", "m_ft_resnet", "m_ensemble"]
+
+
+def print_tradeoff(P, prints, models=TRADEOFF_MODELS, m=3):
+    """print-level detection vs false alarms for every threshold (alarm = m frames in a row)"""
+    rows = []
+    for k in [k for k in models if k in P]:
+        per = split_prints(P[k], prints)
+        for thr in np.linspace(0.02, 0.98, 49):
+            rows.append({"model": k, "thr": thr, **summarize_prints(print_level(prints, per, thr, m))})
+    return pd.DataFrame(rows)
+
+
+def plot_tradeoff(tradeoff):
+    """figure 3: the trade-off curve from print_tradeoff()"""
+    fig, ax = plt.subplots(figsize=(6, 4.5))
+    ax.set_prop_cycle(color=plt.cm.tab10(np.linspace(0, 1, 10)))
+    for k, g in tradeoff.groupby("model", sort=False):
+        pts = sorted(set(zip(g.false_alarm_rate_normal, g.detect_rate)))
+        ax.step([a for a, b in pts], [b for a, b in pts], where="post", label=NAMES.get(k, k))
+    ax.set_xlabel("fraction of normal test prints with a false alarm"); ax.set_ylabel("fraction of failed test prints detected")
+    ax.set_title("Print-level trade-off on the test set (alarm = 3 frames in a row)", fontsize=9)
+    ax.legend(fontsize=7); fig.tight_layout()
+    return fig
+
+
+def best_typed_model(ci):
+    typed = [k for k in ci.sort_values("AP").model if (RESULTS / f"confusion_{k}.csv").exists() and k != "clip_zeroshot"]
+    return typed[-1]
+
+
 def main():
     y, group, P = load_preds()
     ci, pair = bootstrap_ap(y, group, P)
@@ -102,76 +197,18 @@ def main():
             mc.append({"model_a": a, "model_b": b, "a_right_b_wrong": n01, "a_wrong_b_right": n10, "p_value": p})
     pd.DataFrame(mc).to_csv(RESULTS / "test_print_mcnemar.csv", index=False)
 
-    # --- figure 1: precision-recall curves on the test set ---
-    plt.figure(figsize=(7, 5.5))
-    plt.gca().set_prop_cycle(color=plt.cm.tab20(np.linspace(0, 1, 20)))
-    for k in P:
-        pr, rc, _ = precision_recall_curve(y > 0, P[k])
-        plt.plot(rc, pr, label=f"{NAMES.get(k, k)} (AP={average_precision_score(y > 0, P[k]):.2f})")
-    plt.axhline((y > 0).mean(), color="gray", ls="--", lw=1, label="chance")
-    plt.xlabel("recall (failure frames)"); plt.ylabel("precision"); plt.title("Test set precision-recall (frame level)")
-    plt.legend(fontsize=7); plt.tight_layout(); plt.savefig(RESULTS / "fig_pr_curves.png", dpi=150); plt.close()
-
-    # --- figure 2: AP with bootstrap CIs ---
-    plt.figure(figsize=(6, 3.5))
-    order = ci.sort_values("AP")
-    plt.barh([NAMES.get(k, k) for k in order.model], order.AP,
-             xerr=[order.AP - order.AP_lo, order.AP_hi - order.AP], color="#4C72B0", capsize=3)
-    plt.xlabel("test average precision (95% bootstrap CI over prints)"); plt.tight_layout()
-    plt.savefig(RESULTS / "fig_ap_ci.png", dpi=150); plt.close()
-
-    # --- figure 3: failure probability over time for a few test prints (best model) ---
-    best = ci.sort_values("AP").model.iloc[-1]
     prints = load_prints("test")
+    best = ci.sort_values("AP").model.iloc[-1]
     thr = float(res[res.model == best].thr.iloc[0])
-    show = list(prints[prints.cls > 0].print_id[:4]) + list(prints[prints.cls == 0].print_id[:2])
-    fig, axes = plt.subplots(2, 3, figsize=(10, 5), sharey=True)
-    start = np.cumsum([0] + list(prints.n_frames))
-    for ax, pid in zip(axes.ravel(), show):
-        g = prints.index[prints.print_id == pid][0]
-        p = P[best][start[g]:start[g + 1]]
-        ax.plot(p, lw=1); ax.axhline(thr, color="r", ls=":", lw=1)
-        fs = prints.failure_start[g]
-        if fs >= 0:
-            ax.axvline(fs, color="k", ls="--", lw=1)
-        ax.set_title(f"{pid} ({CLASSES[prints.cls[g]]})", fontsize=9); ax.set_ylim(0, 1)
-    fig.supxlabel("frame (≈ layer)"); fig.supylabel("p(failure)")
-    fig.suptitle(f"{NAMES.get(best, best)}: dashed = labeled failure start, dotted = alarm threshold", fontsize=9)
-    plt.tight_layout(); plt.savefig(RESULTS / "fig_timelines.png", dpi=150); plt.close()
-
-    # --- figure 4: confusion matrix (failure TYPE) for the best model that predicts types ---
-    typed = [k for k in ci.sort_values("AP").model if (RESULTS / f"confusion_{k}.csv").exists() and k != "clip_zeroshot"]
-    best_typed = typed[-1]
-    cm = np.loadtxt(RESULTS / f"confusion_{best_typed}.csv", delimiter=",")
-    plt.figure(figsize=(4.5, 4))
-    plt.imshow(cm / np.maximum(cm.sum(1, keepdims=True), 1), cmap="Blues", vmin=0, vmax=1)
-    for i in range(5):
-        for j in range(5):
-            plt.text(j, i, int(cm[i, j]), ha="center", va="center", fontsize=8)
-    plt.xticks(range(5), CLASSES, rotation=45, ha="right", fontsize=8); plt.yticks(range(5), CLASSES, fontsize=8)
-    plt.xlabel("predicted"); plt.ylabel("true"); plt.title(f"{NAMES.get(best_typed, best_typed)} (frames)", fontsize=9)
-    plt.tight_layout(); plt.savefig(RESULTS / "fig_confusion.png", dpi=150); plt.close()
-
-    # --- figure 5: print-level detection vs false alarms when sweeping the threshold (m = 3) ---
-    # this shows recall at every operating point, not just the one picked on the Bambu prints
-    from metrics import print_level, summarize_prints
-    show_models = [k for k in ["rf_hand", "probe_temporal", "ft_layer2", "clip_zeroshot", "clip_probe",
-                               "m_clip_probe", "m_clip_probe_bambu", "m_ft_resnet", "m_ensemble"] if k in P]
-    tradeoff = []
-    plt.figure(figsize=(6, 4.5))
-    plt.gca().set_prop_cycle(color=plt.cm.tab10(np.linspace(0, 1, 10)))
-    for k in show_models:
-        pts = []
-        for thr in np.linspace(0.02, 0.98, 49):
-            sm = summarize_prints(print_level(prints, [P[k][start[g]:start[g + 1]] for g in range(len(prints))], thr, 3))
-            pts.append((sm["false_alarm_rate_normal"], sm["detect_rate"]))
-            tradeoff.append({"model": k, "thr": thr, **sm})
-        pts = sorted(set(pts))
-        plt.step([a for a, b in pts], [b for a, b in pts], where="post", label=NAMES.get(k, k))
-    plt.xlabel("fraction of normal test prints with a false alarm"); plt.ylabel("fraction of failed test prints detected")
-    plt.title("Print-level trade-off on the test set (alarm = 3 frames in a row)", fontsize=9)
-    plt.legend(fontsize=7); plt.tight_layout(); plt.savefig(RESULTS / "fig_print_tradeoff.png", dpi=150); plt.close()
-    pd.DataFrame(tradeoff).to_csv(RESULTS / "test_print_tradeoff.csv", index=False)
+    bt = best_typed_model(ci)
+    tradeoff = print_tradeoff(P, prints)
+    tradeoff.to_csv(RESULTS / "test_print_tradeoff.csv", index=False)
+    figs = {"fig_pr_curves": plot_pr(y, P), "fig_ap_ci": plot_ap_ci(ci),
+            "fig_timelines": plot_timelines(P[best], best, thr, prints),
+            "fig_confusion": plot_confusion(np.loadtxt(RESULTS / f"confusion_{bt}.csv", delimiter=","), bt),
+            "fig_print_tradeoff": plot_tradeoff(tradeoff)}
+    for name, fig in figs.items():
+        fig.savefig(RESULTS / f"{name}.png", dpi=150); plt.close(fig)
     print("best model:", best)
 
 

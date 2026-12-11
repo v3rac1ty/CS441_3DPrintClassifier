@@ -1,0 +1,15 @@
+split,failure_type,scenes,images
+test,first_layer_failure,3,3
+test,loose_debris,1,1
+test,spaghetti,46,58
+test,stringing,1,2
+test,unclear,2,2
+train,first_layer_failure,11,43
+train,loose_debris,1,1
+train,spaghetti,102,243
+train,stringing,3,9
+train,unclear,3,3
+val,first_layer_failure,2,2
+val,loose_debris,1,1
+val,spaghetti,53,59
+val,stringing,3,3

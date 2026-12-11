@@ -47,6 +47,7 @@ python src/finetune.py                           # fine-tuned ResNet-18 at 3 dep
 python src/build_binary_dataset.py               # download + leak-free re-split of Masamsa (parquets in data/hf_binary_raw)
 python src/train_masamsa.py                      # models trained on Masamsa
 python src/lecture_extras.py                     # CLIP kNN, smoothing ablation, learning curve, per-type results, t-SNE
+python src/masamsa_types.py                      # summary of my failure-type labels for the Masamsa images
 python src/analysis.py                           # bootstrap CIs, McNemar, figures
 ```
 

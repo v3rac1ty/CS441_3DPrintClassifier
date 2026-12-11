@@ -15,6 +15,10 @@
   5. Splits by scene, per label, 70/15/15.
 - **Second leak filter (`src/train_masamsa.py`):** drops 99 more scenes with CLIP cosine similarity of 0.93 or more to any test frame. Bambu frames never exceed 0.948.
 - **Final counts:** 974 train images (299 failure), 215 validation images and 219 test images, with no scene shared between splits.
+- **Failure types (my labels, `labels/masamsa_failure_types.csv`, summary from `src/masamsa_types.py`):**
+  - Masamsa only says normal or failure. Its sources (Javiai/failures-3D-print: spaghetti or a generic "error" box; a Roboflow set with spaghetti, stringing and zits classes) don't use my failure types, so I sorted all 257 failure scenes by type and source video from contact sheets.
+  - Of the 299 training failure images: 243 are spaghetti, 43 are first-layer failures (strands dragged across the bed), 9 are stringing, and 4 are other or unclear. There are no bed detachments, layer shifts or nozzle blobs.
+  - They come from about 9 source videos, and 43% of them come from one Prusa timelapse. That video also appears in Masamsa's validation and test scenes, so Masamsa's own validation and test AP (~0.99) are optimistic.
 
 ## Test data (collected and labeled by me, used once for final evaluation)
 - **Source:** 27 public YouTube timelapse videos from many different printers and camera setups (Ender, Prusa, Anet A8, delta printers, Bambu X1 and others). This is not a benchmark or ML-curated dataset. The video IDs are in `labels/test_segments.csv`, and `src/download_data.py` re-downloads them. The raw videos are not redistributed because the uploaders own them.
