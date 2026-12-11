@@ -1,0 +1,2 @@
+model,hp,thr,m,fa_budget_met_on_val,val_AP,val_detect,val_fa_per_print,test_AP,test_precision,test_recall,test_f1,test_n_prints,test_n_failed,test_detect_rate,test_false_alarms_per_print,test_false_alarm_rate_normal,test_median_delay_frames,test_median_delay_frac
+clip_temporal,"{""C"": 0.1, ""lag"": 5}",0.7,3,True,0.13332576621307077,0.2857142857142857,0.0,0.49147307107587507,0.4162244124336619,0.4820017559262511,0.4467046379170057,37,23,0.13043478260869565,0.5945945945945946,0.35714285714285715,29.0,0.09666666666666666

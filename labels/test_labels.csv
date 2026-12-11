@@ -1,0 +1,38 @@
+print_id,video_id,include,cls,failure_start,n_kept,notes
+F01,X0BM0hqJP1o,1,1,52,300,Anet A8; spaghetti; camera moves around
+F02,nVFdpW0y374,1,1,66,300,Ultimaker 2; poor adhesion then spaghetti; text overlays
+F03,NgqFagZYTzc,1,1,209,300,FLSUN Q5 delta; cooling duct knocked off then spaghetti
+F07,TCNZGXDDfUc,1,3,41,300,support piece broke free; subtitles; camera change at 584
+F08,uzKMV_O42SY,1,3,228,300,"part tips over (no glue, low bed temp) then spaghetti"
+F10,hG3IvwoK8uc,1,3,165,300,Octolapse; part tilts off bed then spaghetti; camera moves at 704 and 1071
+F11,SPAyu6wHWJo,1,1,291,300,Bambu X1; inner support came off; strands only visible at end
+F12,HTDTum4xRLI,1,3,270,300,dark wide shot; part breaks near end; medium confidence
+F13,G-LdPJ3jjlA,1,3,19,300,Bambu P1S; part knocked off then spaghetti
+F14,DDJbSszCsRQ,1,3,202,300,Bambu X1C vertical short; part tips over
+C01a,q3_5lucoa4M,1,1,66,87,compilation; dome turns to spaghetti
+C01c,q3_5lucoa4M,1,1,57,174,compilation; cylinder turns to spaghetti
+C01d,q3_5lucoa4M,1,4,28,64,compilation; blob of death around hotend (circled)
+C01e,q3_5lucoa4M,1,3,24,56,compilation; first layers fail to adhere and get dragged
+C01f,q3_5lucoa4M,1,1,7,60,compilation; spiral bowl turns to spaghetti; short clip
+C01g,q3_5lucoa4M,1,1,116,185,"compilation; lattice cube knocked, spaghetti"
+C02a,khtVeqB3vNs,1,1,70,183,compilation; figure sags into strands
+C02b,khtVeqB3vNs,1,1,62,173,compilation; spaghetti
+C02c,khtVeqB3vNs,1,1,62,140,"compilation; multi-part plate, strands"
+C02d,khtVeqB3vNs,1,3,124,174,compilation; legs fall over then spaghetti
+C02f,khtVeqB3vNs,1,1,135,174,compilation; lattice cube spaghetti
+C03a,ZmS-3Kcti10,1,1,170,216,Octolapse; filament caught on spool -> spaghetti
+C03d,ZmS-3Kcti10,1,1,167,223,Octolapse; parts broke free -> spaghetti
+N01,KYNEt0oSg1o,1,0,-1,120,Voron 2.4
+N02,mfgSlTlmDic,1,0,-1,107,Voron 2.4
+N03,Tt-3edmZt4Q,1,0,-1,300,Voron 2.4
+N04,H16l7hIT1WA,1,0,-1,244,Voron 2.4
+N05,63CIvoFfxug,1,0,-1,205,Voron 2.4 Mainsail timelapse
+N06,qli8AKraslc,1,0,-1,300,Voron V1.8
+N07,tewc-B5jp4c,1,0,-1,300,Octolapse dragon
+N08,tNHkpPA8AnY,1,0,-1,229,Octolapse
+N09,UK_y7cJPnP0,1,0,-1,300,Octolapse
+N10,-R5CVTjRSf4,1,0,-1,300,Octolapse
+N11,4kEHbRrp2Jk,1,0,-1,251,Octolapse moon
+N12,8rr2MpVJ2fE,1,0,-1,250,"Octolapse delta, vertical video"
+N13,PMXVyaNnCbs,1,0,-1,300,"sped-up stream, toolhead not parked"
+N14,VF4uFzHIap0,1,0,-1,300,"long exposures, toolhead blurred"

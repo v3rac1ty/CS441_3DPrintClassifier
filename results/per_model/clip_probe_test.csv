@@ -1,0 +1,2 @@
+model,hp,thr,m,fa_budget_met_on_val,val_AP,val_detect,val_fa_per_print,test_AP,test_precision,test_recall,test_f1,test_n_prints,test_n_failed,test_detect_rate,test_false_alarms_per_print,test_false_alarm_rate_normal,test_median_delay_frames,test_median_delay_frac
+clip_probe,"{""C"": 0.01}",0.49999999999999994,5,True,0.12523017262825226,0.2857142857142857,0.0,0.5006314345171041,0.46594551282051283,0.5105355575065847,0.48722245496439043,37,23,0.13043478260869565,0.5945945945945946,0.35714285714285715,19.0,0.06333333333333334

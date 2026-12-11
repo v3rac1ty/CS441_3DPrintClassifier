@@ -1,0 +1,21 @@
+train: 355 prints / 58323 frames (489 failure frames)
+test:  37 prints / 8415 frames (2278 failure frames)
+clip_zeroshot {'win': 1} val AP=0.155
+clip_zeroshot {'win': 5} val AP=0.190
+clip_zeroshot {'win': 15} val AP=0.213
+{'model': 'clip_zeroshot', 'hp': '{"win": 15}', 'thr': np.float64(0.65), 'm': 3, 'fa_budget_met_on_val': True, 'val_AP': 0.21323361707249758, 'val_detect': np.float64(0.2857142857142857), 'val_fa_per_print': np.float64(0.014084507042253521), 'test_AP': 0.69947336264926, 'test_precision': 0.5211180124223602, 'test_recall': 0.7366110623353819, 'test_f1': 0.6104037831938887, 'test_n_prints': 37, 'test_n_failed': 23, 'test_detect_rate': np.float64(0.30434782608695654), 'test_false_alarms_per_print': np.float64(0.5405405405405406), 'test_false_alarm_rate_normal': np.float64(0.5714285714285714), 'test_median_delay_frames': np.float64(11.0), 'test_median_delay_frac': np.float64(0.05945945945945946)}
+clip_probe {'C': 0.001} val AP=0.115
+clip_probe {'C': 0.01} val AP=0.125
+clip_probe {'C': 0.1} val AP=0.125
+clip_probe {'C': 1.0} val AP=0.122
+{'model': 'clip_probe', 'hp': '{"C": 0.01}', 'thr': np.float64(0.49999999999999994), 'm': 5, 'fa_budget_met_on_val': True, 'val_AP': 0.12523017262825226, 'val_detect': np.float64(0.2857142857142857), 'val_fa_per_print': np.float64(0.0), 'test_AP': 0.5006314345171041, 'test_precision': 0.46594551282051283, 'test_recall': 0.5105355575065847, 'test_f1': 0.48722245496439043, 'test_n_prints': 37, 'test_n_failed': 23, 'test_detect_rate': np.float64(0.13043478260869565), 'test_false_alarms_per_print': np.float64(0.5945945945945946), 'test_false_alarm_rate_normal': np.float64(0.35714285714285715), 'test_median_delay_frames': np.float64(19.0), 'test_median_delay_frac': np.float64(0.06333333333333334)}
+clip_temporal {'C': 0.001, 'lag': 5} val AP=0.116
+clip_temporal {'C': 0.001, 'lag': 15} val AP=0.113
+clip_temporal {'C': 0.001, 'lag': 30} val AP=0.110
+clip_temporal {'C': 0.01, 'lag': 5} val AP=0.125
+clip_temporal {'C': 0.01, 'lag': 15} val AP=0.119
+clip_temporal {'C': 0.01, 'lag': 30} val AP=0.114
+clip_temporal {'C': 0.1, 'lag': 5} val AP=0.133
+clip_temporal {'C': 0.1, 'lag': 15} val AP=0.120
+clip_temporal {'C': 0.1, 'lag': 30} val AP=0.105
+{'model': 'clip_temporal', 'hp': '{"C": 0.1, "lag": 5}', 'thr': np.float64(0.7), 'm': 3, 'fa_budget_met_on_val': True, 'val_AP': 0.13332576621307077, 'val_detect': np.float64(0.2857142857142857), 'val_fa_per_print': np.float64(0.0), 'test_AP': 0.49147307107587507, 'test_precision': 0.4162244124336619, 'test_recall': 0.4820017559262511, 'test_f1': 0.4467046379170057, 'test_n_prints': 37, 'test_n_failed': 23, 'test_detect_rate': np.float64(0.13043478260869565), 'test_false_alarms_per_print': np.float64(0.5945945945945946), 'test_false_alarm_rate_normal': np.float64(0.35714285714285715), 'test_median_delay_frames': np.float64(29.0), 'test_median_delay_frac': np.float64(0.09666666666666666)}

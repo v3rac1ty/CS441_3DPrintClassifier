@@ -1,0 +1,2 @@
+model,hp,thr,m,fa_budget_met_on_val,val_AP,val_detect,val_fa_per_print,test_AP,test_precision,test_recall,test_f1,test_n_prints,test_n_failed,test_detect_rate,test_false_alarms_per_print,test_false_alarm_rate_normal,test_median_delay_frames,test_median_delay_frac
+ft_layer2,"{""lr"": 0.0003, ""epochs"": 3}",0.1,8,True,0.23615026717996082,0.5,0.028169014084507043,0.44076965188998846,0.7364217252396166,0.20237050043898155,0.3174931129476584,37,23,0.13043478260869565,0.10810810810810811,0.07142857142857142,13.0,0.08928571428571429

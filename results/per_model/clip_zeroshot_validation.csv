@@ -1,0 +1,4 @@
+model,win,val_AP
+clip_zeroshot,1,0.15512700799195014
+clip_zeroshot,5,0.1896660559171248
+clip_zeroshot,15,0.21323361707249758

@@ -1,0 +1,2 @@
+model,hp,thr,m,fa_budget_met_on_val,val_AP,val_detect,val_fa_per_print,test_AP,test_precision,test_recall,test_f1,test_n_prints,test_n_failed,test_detect_rate,test_false_alarms_per_print,test_false_alarm_rate_normal,test_median_delay_frames,test_median_delay_frac
+anomaly,"{""k"": 20, ""lag"": 5}",0.95,8,True,0.008398935453591978,0.0,0.03943661971830986,0.30380194347970135,0.3815261044176707,0.08340649692712906,0.13688760806916425,37,23,0.17391304347826086,0.08108108108108109,0.21428571428571427,10.0,0.05501005102829751

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# data lives in Downloads/CS441_FinalProject/data, never commit videos or frames
+*.mp4
+*.avi
+*.npy
+*.npz
+*.pt
+~$*

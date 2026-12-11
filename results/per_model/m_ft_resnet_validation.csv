@@ -1,0 +1,3 @@
+model,C,val_AP,lr,best_epoch
+m_ft_resnet,,0.9968338907469343,0.0001,8.0
+m_ft_resnet,,0.9926495726495727,0.0003,2.0

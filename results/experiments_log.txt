@@ -1,0 +1,16 @@
+train: 360 prints / 58987 frames (946 failure frames)
+test:  37 prints / 8415 frames (2278 failure frames)
+knn_pca {'pca': 20, 'k': 5} val AP=0.017
+knn_pca {'pca': 20, 'k': 15} val AP=0.016
+knn_pca {'pca': 20, 'k': 45} val AP=0.015
+knn_pca {'pca': 50, 'k': 5} val AP=0.017
+knn_pca {'pca': 50, 'k': 15} val AP=0.017
+knn_pca {'pca': 50, 'k': 45} val AP=0.015
+{'model': 'knn_pca', 'hp': '{"pca": 50, "k": 5}', 'thr': np.float64(0.85), 'm': 8, 'fa_budget_met_on_val': True, 'val_AP': 0.01713146616757829, 'val_detect': np.float64(0.16666666666666666), 'val_fa_per_print': np.float64(0.03611111111111111), 'test_AP': 0.2511207033355375, 'test_precision': 0.2153392330383481, 'test_recall': 0.0961369622475856, 'test_f1': 0.13292867981790593, 'test_n_prints': 37, 'test_n_failed': 23, 'test_detect_rate': np.float64(0.08695652173913043), 'test_false_alarms_per_print': np.float64(0.21621621621621623), 'test_false_alarm_rate_normal': np.float64(0.2857142857142857), 'test_median_delay_frames': np.float64(46.5), 'test_median_delay_frac': np.float64(0.22963391136801542)}
+rf_hand {'depth': 8, 'leaf': 1} val AP=0.018
+rf_hand {'depth': 8, 'leaf': 5} val AP=0.019
+rf_hand {'depth': 8, 'leaf': 20} val AP=0.020
+rf_hand {'depth': 16, 'leaf': 1} val AP=0.018
+rf_hand {'depth': 16, 'leaf': 5} val AP=0.018
+rf_hand {'depth': 16, 'leaf': 20} val AP=0.020
+rf_hand {'depth': None, 'leaf': 1} val AP=0.020

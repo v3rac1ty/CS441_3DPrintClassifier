@@ -1,0 +1,16 @@
+torch
+torchvision
+transformers
+scikit-learn
+scipy
+numpy
+pandas
+pyarrow
+opencv-python-headless
+pillow
+matplotlib
+tqdm
+huggingface_hub
+yt-dlp
+jupyter
+nbformat

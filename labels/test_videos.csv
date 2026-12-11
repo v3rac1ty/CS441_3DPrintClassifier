@@ -1,0 +1,37 @@
+print_id,url,video_id,channel,year,length_s,printer,source_type,expected_label,expected_class,failure_type_guess,toolhead_parked,hf_dup_check,confirmed_class,failure_start_frame,total_frames,notes
+F01,https://www.youtube.com/watch?v=X0BM0hqJP1o,X0BM0hqJP1o,BrianDoesAThing!,2017,78,Anet A8,single,failure,1,spaghetti,,n/a,,,,Filament tangled under itself and pulled part off bed
+F02,https://www.youtube.com/watch?v=nVFdpW0y374,nVFdpW0y374,cozmogeek,2015,34,Ultimaker 2,single,failure,3,bed detachment -> spaghetti,,n/a,,,,Poor adhesion then spaghetti; pick class at the first visible failure
+F03,https://www.youtube.com/watch?v=NgqFagZYTzc,NgqFagZYTzc,QweriosHD,2021,13,FLSUN Q5,single,failure,1,spaghetti,,n/a,,,,Cooling duct knocked off; very short so check frame count
+F04,https://www.youtube.com/watch?v=X4J_GK4KII8,X4J_GK4KII8,Wade Hamel,2018,31,unknown,single,failure,2,layer shift,,n/a,,,,Bed binding on glass caused shifting
+F05,https://www.youtube.com/shorts/NHcNb0ABtsA,NHcNb0ABtsA,MihaiDesigns,2023,60,unknown,single,failure,2,layer shift,,n/a,,,,Short; may include narration or non-timelapse cuts
+F06,https://www.youtube.com/watch?v=RMNHySKPRWI,RMNHySKPRWI,Scott Shawcroft (tannewt),2015,10,Printrbot Simple Metal,single,failure,3,bed detachment,,n/a,,,,Part knocked off and stuck to nozzle; very short
+F07,https://www.youtube.com/watch?v=TCNZGXDDfUc,TCNZGXDDfUc,ChicagolandGeeks,2015,106,unknown,single,failure,3,bed detachment,,n/a,,,,Support piece did not adhere
+F08,https://www.youtube.com/watch?v=uzKMV_O42SY,uzKMV_O42SY,3Dgooroo,2017,35,unknown,single,failure,3,bed detachment,,n/a,,,,Low bed temp and no glue; spiral tower turns into mess
+F09,https://www.youtube.com/watch?v=tT6cepBDpBg,tT6cepBDpBg,Gordon Rudman,2015,243,unknown,single,failure,3,bed detachment,,n/a,,,,Part lifting off bed; long so may be narrated or real-time
+F10,https://www.youtube.com/watch?v=hG3IvwoK8uc,hG3IvwoK8uc,Brian Shaw,2020,104,Monoprice,single,failure,,unknown,,n/a,,,,Octolapse overnight print failed halfway
+F11,https://www.youtube.com/watch?v=SPAyu6wHWJo,SPAyu6wHWJo,TheDammSlap,2023,63,Bambu Lab X1,single,failure,,unknown (inner support detached),,TODO,,,,Bambu: check not in HF bambu-timelapse-dataset
+F12,https://www.youtube.com/watch?v=HTDTum4xRLI,HTDTum4xRLI,davidgray Photography,2015,20,unknown,single,failure,,unknown,,n/a,,,,Goku print over ~14 h; fails partway
+F13,https://www.youtube.com/watch?v=G-LdPJ3jjlA,G-LdPJ3jjlA,SmoTech 3D,2024,36,Bambu Lab P1S,single,failure,1,spaghetti,,TODO,,,,Bambu: check not in HF bambu-timelapse-dataset
+F14,https://www.youtube.com/shorts/DDJbSszCsRQ,DDJbSszCsRQ,Rist Innovations,2023,11,Bambu Lab X1 Carbon,single,failure,,unknown,,TODO,,,,Bambu: check HF dataset; very short
+F15,https://www.youtube.com/shorts/yUKI3KhMkiM,yUKI3KhMkiM,FotenMax,2025,9,Bambu Lab A1,single,failure,1,spaghetti,,TODO,,,,Bambu: check HF dataset; very short
+F16,https://www.youtube.com/watch?v=IhyR-XuW_v4,IhyR-XuW_v4,Juan Carlos Jiménez Caballero,2025,16,unknown,single,failure,,unknown,,n/a,,,,Failure about 13 s into the video; few frames after onset
+F17,https://www.youtube.com/watch?v=yTdII9Ud1pg,yTdII9Ud1pg,Kjell Are Refsvik,2021,12,Prusa i3 MK3S,single,failure,,unknown,yes,n/a,,,,Toolhead parked via G-code; very short
+F18a,https://www.youtube.com/watch?v=RvC_LK8uUNk,RvC_LK8uUNk,3D Printing Timelapses,2020,254,Prusa (likely),single,failure,,unknown,,n/a,,,,First of two failed prints in this video
+F18b,https://www.youtube.com/watch?v=RvC_LK8uUNk,RvC_LK8uUNk,3D Printing Timelapses,2020,254,Prusa (likely),single,failure,,unknown,,n/a,,,,Second of two failed prints in this video
+C01,https://www.youtube.com/watch?v=q3_5lucoa4M,q3_5lucoa4M,NozzleNerd,2022,169,unknown,compilation,failure,,mixed (incl. blob of death),,n/a,,,,8 fails; split into one row per print; only nozzle-blob example found
+C02,https://www.youtube.com/watch?v=khtVeqB3vNs,khtVeqB3vNs,The 3D Printern - Andrew Willcoxon,2023,67,unknown,compilation,failure,,mixed,,n/a,,,,Split into one row per print; edited so early layers may be cut
+C03,https://www.youtube.com/watch?v=ZmS-3Kcti10,ZmS-3Kcti10,Adam's Lab,2021,131,Prusa MK2.5 / Ender 3 V2,compilation,failure,,mixed,yes,n/a,,,,Octolapse; split into one row per print
+N01,https://www.youtube.com/watch?v=KYNEt0oSg1o,KYNEt0oSg1o,Benjamin Rowe,2021,5,Voron 2.4,single,normal,0,,,n/a,,,,2D Bee in eSun ABS+; very short
+N02,https://www.youtube.com/watch?v=mfgSlTlmDic,mfgSlTlmDic,Benjamin Rowe,2022,5,Voron 2.4,single,normal,0,,,n/a,,,,Batch of fidget toys; very short
+N03,https://www.youtube.com/watch?v=Tt-3edmZt4Q,Tt-3edmZt4Q,Benjamin Rowe,2021,17,Voron 2.4 350,single,normal,0,,,n/a,,,,Stripe vase in eSun ABS+
+N04,https://www.youtube.com/watch?v=H16l7hIT1WA,H16l7hIT1WA,Ryan G,2020,8,Voron 2.4,single,normal,0,,,n/a,,,,Dragon hotend mount in blue ABS
+N05,https://www.youtube.com/watch?v=63CIvoFfxug,63CIvoFfxug,Christopher Taylor,2022,7,Voron 2.4,single,normal,0,,yes,n/a,,,,MainsailOS-Timelapse plugin
+N06,https://www.youtube.com/watch?v=qli8AKraslc,qli8AKraslc,Joshua Longenecker,2020,45,Voron V1.8 prototype,single,normal,0,,,n/a,,,,Stagroot model
+N07,https://www.youtube.com/watch?v=tewc-B5jp4c,tewc-B5jp4c,Mr Armageddon Builds,2018,29,unknown,single,normal,0,,yes,n/a,,,,Octolapse
+N08,https://www.youtube.com/watch?v=tNHkpPA8AnY,tNHkpPA8AnY,Namu3D,2021,10,Anet A8 Plus,single,normal,0,,yes,n/a,,,,Octolapse; Hypnotoad
+N09,https://www.youtube.com/watch?v=UK_y7cJPnP0,UK_y7cJPnP0,Check The Tech,2021,26,unknown,single,normal,0,,yes,n/a,,,,Octolapse; 2-way screw
+N10,https://www.youtube.com/watch?v=-R5CVTjRSf4,-R5CVTjRSf4,Check The Tech,2021,36,unknown,single,normal,0,,yes,n/a,,,,Octolapse; low-poly Eevee; 4.5 h print
+N11,https://www.youtube.com/watch?v=4kEHbRrp2Jk,4kEHbRrp2Jk,FormerLurker,2018,10,unknown,single,normal,0,,yes,n/a,,,,Octolapse; moon
+N12,https://www.youtube.com/watch?v=8rr2MpVJ2fE,8rr2MpVJ2fE,LayerShift3D,2023,15,FLSun Super Racer,single,normal,0,,yes,n/a,,,,Octolapse; first timelapse
+N13,https://www.youtube.com/watch?v=PMXVyaNnCbs,PMXVyaNnCbs,Canuck Creator,2020,79,Voron V2.2,single,normal,0,,no,n/a,,,,Sped-up stream footage; toolhead not parked; harder example
+N14,https://www.youtube.com/shorts/VF4uFzHIap0,VF4uFzHIap0,monev,2023,27,Voron 2.4,single,normal,0,,no,n/a,,,,No printer-camera sync; 10 s exposures blur toolhead; harder example
