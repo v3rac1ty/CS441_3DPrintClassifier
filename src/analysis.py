@@ -15,11 +15,11 @@ NAMES = {"knn_pca": "KNN (PCA pixels)", "rf_hand": "Random forest (hand features
          "ft_layer2": "Fine-tuned ResNet-18 (to layer2)", "ft_layer3": "Fine-tuned ResNet-18 (to layer3)",
          "ft_full": "Fine-tuned ResNet-18 (full)", "anomaly": "Normal-change novelty model", "clip_zeroshot": "CLIP zero-shot (text prompts)", "clip_probe": "CLIP linear probe", "clip_temporal": "CLIP temporal probe",
          "m_clip_probe": "CLIP probe trained on Masamsa", "m_clip_probe_bambu": "CLIP probe on Masamsa + Bambu",
-         "m_ft_resnet": "ResNet-18 fine-tuned on Masamsa", "m_ensemble": "Ensemble: Masamsa+Bambu probe + zero-shot"}
+         "m_ft_resnet": "ResNet-18 fine-tuned on Masamsa", "m_clip_knn": "CLIP kNN on Masamsa", "m_ensemble": "Ensemble: Masamsa+Bambu probe + zero-shot"}
 
 
 ORDER = ["knn_pca", "rf_hand", "probe", "probe_temporal", "anomaly", "clip_zeroshot", "clip_probe", "clip_temporal", "ft_layer2", "ft_layer3", "ft_full",
-         "m_clip_probe", "m_clip_probe_bambu", "m_ft_resnet", "m_ensemble"]
+         "m_clip_probe", "m_clip_probe_bambu", "m_clip_knn", "m_ft_resnet", "m_ensemble"]
 
 
 def load_preds():

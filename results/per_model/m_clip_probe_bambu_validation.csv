@@ -1,4 +1,4 @@
-model,C,val_AP,lr,best_epoch
-m_clip_probe_bambu,0.001,0.9846316223936229,,
-m_clip_probe_bambu,0.01,0.9889798349549277,,
-m_clip_probe_bambu,0.1,0.9878821367169781,,
+model,C,val_AP
+m_clip_probe_bambu,0.001,0.9846316223936229
+m_clip_probe_bambu,0.01,0.9889798349549277
+m_clip_probe_bambu,0.1,0.9878821367169781

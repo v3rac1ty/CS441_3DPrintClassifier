@@ -7,7 +7,8 @@ pauses the print when p(failure) stays above a threshold for m frames in a row.
 - Training data: the public Bambu Lab timelapse dataset (labeled by me) plus a leak-free re-split of the Masamsa failure dataset.
 - Test data: 37 prints from 27 YouTube timelapses, collected and labeled by me.
 
-See [DATA_CARD.md](DATA_CARD.md) for the data and [notebook.ipynb](notebook.ipynb) for a walkthrough with all results.
+See [DATA_CARD.md](DATA_CARD.md) for the data, [MODEL_CARD.md](MODEL_CARD.md) for intended use and limitations, and
+[notebook.ipynb](notebook.ipynb) for a walkthrough with all results.
 
 ## Results (test set: 37 prints, 23 failed / 14 normal)
 | Model | Train data | Test AP [95% CI] | Failed prints detected | Normal prints with false alarm |
@@ -18,9 +19,11 @@ See [DATA_CARD.md](DATA_CARD.md) for the data and [notebook.ipynb](notebook.ipyn
 | Fine-tuned ResNet-18 | Bambu | 0.66 [0.45, 0.82] | 7 / 23 | 9 / 14 |
 | CLIP probe | Masamsa | 0.79 [0.61, 0.91] | 13 / 23 | 4 / 14 |
 | Fine-tuned ResNet-18 | Masamsa | 0.80 [0.65, 0.90] | 11 / 23 | 0 / 14 |
+| CLIP kNN | Masamsa | 0.65 [0.47, 0.78] | 10 / 23 | 4 / 14 |
 | Ensemble (CLIP probe + zero-shot) | Masamsa + Bambu | 0.81 [0.67, 0.91] | 14 / 23 | 2 / 14 |
 
-The full table (15 models), significance tests and figures are in `results/`.
+The full table (16 models), significance tests and figures are in `results/`. Extra analyses (moving median vs mean
+smoothing, learning curve, results by failure type, t-SNE of the domain gap) are in `results/extras/` and `results/fig_*`.
 
 ## Setup
 ```
@@ -43,6 +46,7 @@ python src/experiments.py                        # baselines, probes, novelty mo
 python src/finetune.py                           # fine-tuned ResNet-18 at 3 depths
 python src/build_binary_dataset.py               # download + leak-free re-split of Masamsa (parquets in data/hf_binary_raw)
 python src/train_masamsa.py                      # models trained on Masamsa
+python src/lecture_extras.py                     # CLIP kNN, smoothing ablation, learning curve, per-type results, t-SNE
 python src/analysis.py                           # bootstrap CIs, McNemar, figures
 ```
 

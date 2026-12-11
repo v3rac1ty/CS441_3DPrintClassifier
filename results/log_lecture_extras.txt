@@ -1,0 +1,44 @@
+leak filter: dropped 99 scenes / 168 images (sim >= 0.93)
+kept per split: {('test', 0): 153, ('test', 1): 66, ('train', 0): 675, ('train', 1): 299, ('val', 0): 150, ('val', 1): 65}
+m_clip_knn k 5 val AP 0.983
+m_clip_knn k 15 val AP 0.983
+m_clip_knn k 45 val AP 0.979
+{'model': 'm_clip_knn', 'hp': '{"k": 15, "win": 1, "smooth": "mean"}', 'thr': np.float64(0.6), 'm': 1, 'fa_budget_met_on_val': True, 'val_AP': 0.983, 'val_detect': np.float64(0.143), 'val_fa_per_print': np.float64(0.006), 'test_AP': 0.649, 'test_precision': 0.791, 'test_recall': 0.274, 'test_f1': 0.407, 'test_n_prints': 37, 'test_n_failed': 23, 'test_detect_rate': np.float64(0.435), 'test_false_alarms_per_print': np.float64(0.297), 'test_false_alarm_rate_normal': np.float64(0.286), 'test_median_delay_frames': np.float64(19.5), 'test_median_delay_frac': np.float64(0.082), 'masamsa_test_AP': 0.991}
+        model smoothing  win  test_AP  detected  false_alarm_normal  median_delay_frac  AP_diff_vs_mean  p_value
+clip_zeroshot      mean   15 0.699473         7                   8           0.059459              NaN      NaN
+clip_zeroshot    median   15 0.713363         8                   5           0.060766         0.012194    0.151
+       model smoothing  win  test_AP  detected  false_alarm_normal  median_delay_frac  AP_diff_vs_mean  p_value
+m_clip_probe      mean   15 0.794321        13                   4           0.091954              NaN      NaN
+m_clip_probe    median   15 0.755569        13                   3           0.109195        -0.037268    0.002
+             model smoothing  win  test_AP  detected  false_alarm_normal  median_delay_frac  AP_diff_vs_mean  p_value
+m_clip_probe_bambu      mean   15 0.705767        11                   3           0.115741              NaN      NaN
+m_clip_probe_bambu    median   15 0.687194        12                   3           0.130348        -0.017646    0.031
+      model smoothing  win  test_AP  detected  false_alarm_normal  median_delay_frac  AP_diff_vs_mean  p_value
+m_ft_resnet      mean   15 0.804981        11                   0           0.143519              NaN      NaN
+m_ft_resnet    median   15 0.793990         9                   4           0.080925        -0.011834    0.083
+     model smoothing  win  test_AP  detected  false_alarm_normal  median_delay_frac  AP_diff_vs_mean  p_value
+m_ensemble      mean   15 0.811916        14                   2           0.071667              NaN      NaN
+m_ensemble    median   15 0.797486        13                   2           0.086207        -0.014001    0.007
+     model smoothing  win  test_AP  detected  false_alarm_normal  median_delay_frac  AP_diff_vs_mean  p_value
+m_clip_knn      mean    1 0.648990        10                   4           0.081667              NaN      NaN
+m_clip_knn    median    1 0.648996        10                   4           0.081667          0.00001    0.663
+{'frac': 0.1, 'seed': 0, 'n_scenes': 43, 'n_images': 99, 'n_failure_images': 15, 'C': 0.001, 'masamsa_val_AP': 0.9589067139081067, 'test_AP': 0.6335113301392316, 'test_detect_rate': np.float64(0.13043478260869565), 'test_false_alarm_rate_normal': np.float64(0.0)}
+{'frac': 0.1, 'seed': 1, 'n_scenes': 43, 'n_images': 87, 'n_failure_images': 27, 'C': 0.1, 'masamsa_val_AP': 0.9653191476199633, 'test_AP': 0.7794035902122789, 'test_detect_rate': np.float64(0.391304347826087), 'test_false_alarm_rate_normal': np.float64(0.14285714285714285)}
+{'frac': 0.1, 'seed': 2, 'n_scenes': 43, 'n_images': 92, 'n_failure_images': 40, 'C': 1.0, 'masamsa_val_AP': 0.9639518488323968, 'test_AP': 0.6103183575002521, 'test_detect_rate': np.float64(0.391304347826087), 'test_false_alarm_rate_normal': np.float64(0.14285714285714285)}
+{'frac': 0.1, 'seed': 3, 'n_scenes': 43, 'n_images': 145, 'n_failure_images': 93, 'C': 1.0, 'masamsa_val_AP': 0.9801545862198247, 'test_AP': 0.6654269991810764, 'test_detect_rate': np.float64(0.391304347826087), 'test_false_alarm_rate_normal': np.float64(0.42857142857142855)}
+{'frac': 0.1, 'seed': 4, 'n_scenes': 43, 'n_images': 69, 'n_failure_images': 14, 'C': 1.0, 'masamsa_val_AP': 0.9711264464207927, 'test_AP': 0.669235988060888, 'test_detect_rate': np.float64(0.34782608695652173), 'test_false_alarm_rate_normal': np.float64(0.14285714285714285)}
+{'frac': 0.25, 'seed': 0, 'n_scenes': 107, 'n_images': 195, 'n_failure_images': 36, 'C': 1.0, 'masamsa_val_AP': 0.9893243498761009, 'test_AP': 0.7084649113831786, 'test_detect_rate': np.float64(0.34782608695652173), 'test_false_alarm_rate_normal': np.float64(0.14285714285714285)}
+{'frac': 0.25, 'seed': 1, 'n_scenes': 107, 'n_images': 249, 'n_failure_images': 58, 'C': 1.0, 'masamsa_val_AP': 0.9860085375399994, 'test_AP': 0.5013739354703795, 'test_detect_rate': np.float64(0.391304347826087), 'test_false_alarm_rate_normal': np.float64(0.42857142857142855)}
+{'frac': 0.25, 'seed': 2, 'n_scenes': 107, 'n_images': 252, 'n_failure_images': 42, 'C': 0.01, 'masamsa_val_AP': 0.9837130996015753, 'test_AP': 0.7026250228901365, 'test_detect_rate': np.float64(0.391304347826087), 'test_false_alarm_rate_normal': np.float64(0.07142857142857142)}
+{'frac': 0.25, 'seed': 3, 'n_scenes': 107, 'n_images': 207, 'n_failure_images': 49, 'C': 0.1, 'masamsa_val_AP': 0.9888446854552959, 'test_AP': 0.6633209661666863, 'test_detect_rate': np.float64(0.21739130434782608), 'test_false_alarm_rate_normal': np.float64(0.07142857142857142)}
+{'frac': 0.25, 'seed': 4, 'n_scenes': 107, 'n_images': 212, 'n_failure_images': 39, 'C': 1.0, 'masamsa_val_AP': 0.9659374889647583, 'test_AP': 0.464864758499024, 'test_detect_rate': np.float64(0.34782608695652173), 'test_false_alarm_rate_normal': np.float64(0.35714285714285715)}
+{'frac': 0.5, 'seed': 0, 'n_scenes': 214, 'n_images': 540, 'n_failure_images': 193, 'C': 0.1, 'masamsa_val_AP': 0.9915547347971443, 'test_AP': 0.7685575828324301, 'test_detect_rate': np.float64(0.6086956521739131), 'test_false_alarm_rate_normal': np.float64(0.35714285714285715)}
+{'frac': 0.5, 'seed': 1, 'n_scenes': 214, 'n_images': 475, 'n_failure_images': 124, 'C': 0.1, 'masamsa_val_AP': 0.9912062675978666, 'test_AP': 0.7461355350958527, 'test_detect_rate': np.float64(0.391304347826087), 'test_false_alarm_rate_normal': np.float64(0.14285714285714285)}
+{'frac': 0.5, 'seed': 2, 'n_scenes': 214, 'n_images': 446, 'n_failure_images': 114, 'C': 0.1, 'masamsa_val_AP': 0.9956735054161521, 'test_AP': 0.7665457242404007, 'test_detect_rate': np.float64(0.5652173913043478), 'test_false_alarm_rate_normal': np.float64(0.42857142857142855)}
+{'frac': 0.5, 'seed': 3, 'n_scenes': 214, 'n_images': 467, 'n_failure_images': 121, 'C': 0.1, 'masamsa_val_AP': 0.9931787604885118, 'test_AP': 0.7434422858745419, 'test_detect_rate': np.float64(0.5217391304347826), 'test_false_alarm_rate_normal': np.float64(0.21428571428571427)}
+{'frac': 0.5, 'seed': 4, 'n_scenes': 214, 'n_images': 519, 'n_failure_images': 185, 'C': 0.1, 'masamsa_val_AP': 0.998319140732195, 'test_AP': 0.8126132927794913, 'test_detect_rate': np.float64(0.43478260869565216), 'test_false_alarm_rate_normal': np.float64(0.14285714285714285)}
+{'frac': 1.0, 'seed': 0, 'n_scenes': 427, 'n_images': 974, 'n_failure_images': 299, 'C': 1.0, 'masamsa_val_AP': 0.9974076268787804, 'test_AP': 0.7943210831232782, 'test_detect_rate': np.float64(0.5652173913043478), 'test_false_alarm_rate_normal': np.float64(0.2857142857142857)}
+                   pair  balanced_accuracy
+  Bambu vs YouTube test           0.954667
+Masamsa vs YouTube test           0.722829
+       Bambu vs Masamsa           0.981904

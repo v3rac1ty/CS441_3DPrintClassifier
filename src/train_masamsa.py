@@ -14,8 +14,10 @@
 #     sequences. those are unseen by m_clip_probe / m_ft_resnet; for the models that train on Bambu
 #     frames I use out-of-fold predictions (5-fold by print) so it's still held out.
 #   - the YouTube test prints are only used at the very end.
-# usage: python src/train_masamsa.py
+# usage: python src/train_masamsa.py            (reuses checkpoints/m_ft_resnet.pt if it exists)
+#        python src/train_masamsa.py --retrain  (fine-tunes the ResNet again from scratch)
 import json
+import sys
 import numpy as np
 import pandas as pd
 import torch
@@ -47,12 +49,16 @@ def split_by_print(arr, prints):
     return out
 
 
-def smooth(v, prints, win):
-    # causal moving average inside each print (only looks at past frames)
+def smooth(v, prints, win, kind="mean"):
+    # causal moving average (or moving median) inside each print (only looks at past frames).
+    # the median version is from lecture 11: one weird frame can drag a mean up a lot, but not a median
     out = []
     for x in split_by_print(v, prints):
-        c = np.cumsum(np.insert(x, 0, 0)); idx = np.arange(len(x)); lo = np.maximum(idx - win + 1, 0)
-        out.append((c[idx + 1] - c[lo]) / (idx + 1 - lo))
+        if kind == "median":
+            out.append(np.array([np.median(x[max(i - win + 1, 0):i + 1]) for i in range(len(x))]))
+        else:
+            c = np.cumsum(np.insert(x, 0, 0)); idx = np.arange(len(x)); lo = np.maximum(idx - win + 1, 0)
+            out.append((c[idx + 1] - c[lo]) / (idx + 1 - lo))
     return np.concatenate(out)
 
 
@@ -83,30 +89,37 @@ def fit_lr(X, y, C):
     return lambda Z: clf.predict_proba(sc.transform(Z))[:, 1]
 
 
-def evaluate(name, hp, p_cal, cal_prints, cal_y, p_te, te_prints, te_ft, val_ap, extra=None):
+def evaluate(name, hp, p_cal, cal_prints, cal_y, p_te, te_prints, te_ft, val_ap, extra=None, kinds=("mean",),
+             out=OUT, save=True, verbose=True):
     """pick smoothing window + pause rule on the Bambu prints, then score the YouTube test prints once"""
     best = None
-    for win in (1, 5, 15):
-        ap = average_precision_score(cal_y > 0, smooth(p_cal, cal_prints, win))
-        if best is None or ap > best[0]:
-            best = (ap, win)
-    win = best[1]
-    pc, pt = smooth(p_cal, cal_prints, win), smooth(p_te, te_prints, win)
+    for kind in kinds:
+        for win in (1, 5, 15):
+            ap = average_precision_score(cal_y > 0, smooth(p_cal, cal_prints, win, kind))
+            if best is None or ap > best[0]:
+                best = (ap, win, kind)
+    _, win, kind = best
+    pc, pt = smooth(p_cal, cal_prints, win, kind), smooth(p_te, te_prints, win, kind)
     thr, m, met = best_alarm_rule(cal_prints, split_by_print(pc, cal_prints))
     cal = summarize_prints(print_level(cal_prints, split_by_print(pc, cal_prints), thr, m))
     t = np.ones(len(pt), int)
     fl = frame_level(te_ft.y.values, pt, t, thr)
     rows = print_level(te_prints, split_by_print(pt, te_prints), thr, m)
     pl = summarize_prints(rows)
-    row = {"model": name, "hp": json.dumps({**hp, "win": win}), "thr": thr, "m": m, "fa_budget_met_on_val": met,
+    row = {"model": name, "hp": json.dumps({**hp, "win": win, "smooth": kind}), "thr": thr, "m": m, "fa_budget_met_on_val": met,
            "val_AP": val_ap, "val_detect": cal["detect_rate"], "val_fa_per_print": cal["false_alarms_per_print"],
            "test_AP": fl["AP"], "test_precision": fl["precision"], "test_recall": fl["recall"], "test_f1": fl["f1"],
            **{f"test_{k}": v for k, v in pl.items()}, **(extra or {})}
-    pd.DataFrame([row]).to_csv(OUT / f"{name}_test.csv", index=False)
-    pd.DataFrame([{"model": name, **r} for r in rows]).to_csv(OUT / f"{name}_per_print.csv", index=False)
-    np.savez(OUT / f"{name}_preds.npz", p=pt, t=t, y=te_ft.y.values, group=te_ft.group.values)
-    print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items()}, flush=True)
-    return pt
+    if save:
+        out.mkdir(exist_ok=True, parents=True)
+        pd.DataFrame([row]).to_csv(out / f"{name}_test.csv", index=False)
+        pd.DataFrame([{"model": name, **r} for r in rows]).to_csv(out / f"{name}_per_print.csv", index=False)
+        np.savez(out / f"{name}_preds.npz", p=pt, t=t, y=te_ft.y.values, group=te_ft.group.values)
+        # unsmoothed predictions too, so lecture_extras.py can try other smoothing without retraining
+        np.savez(out / f"{name}_raw.npz", p_cal=p_cal, p_te=p_te, val_ap=val_ap, hp=json.dumps(hp))
+    if verbose:
+        print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items()}, flush=True)
+    return pt if save else row
 
 
 class Imgs(torch.utils.data.Dataset):
@@ -202,16 +215,24 @@ def main():
              tr_ft.y.values, (f(Xt) + zs_t) / 2, te_prints, te_ft, ap)
 
     # ---- m_ft_resnet: fine-tune ResNet-18 on Masamsa ----
-    best = None
-    for lr in (1e-4, 3e-4):
-        model, ap, ep = finetune_masamsa(idx, lr)
-        val_rows.append({"model": "m_ft_resnet", "lr": lr, "best_epoch": ep, "val_AP": ap})
-        if best is None or ap > best[1]:
-            best = (model, ap, lr, ep)
-        else:
-            del model
-    model, ap, lr, ep = best
-    torch.save(model.state_dict(), CKPT / "m_ft_resnet.pt")
+    # fine-tuning on the GPU isn't exactly repeatable, so by default I reuse the saved checkpoint
+    if (CKPT / "m_ft_resnet.pt").exists() and "--retrain" not in sys.argv:
+        old = pd.read_csv(OUT / "m_ft_resnet_validation.csv").sort_values("val_AP").iloc[-1]
+        model = FT.build("full"); model.fc = nn.Linear(512, 2)
+        model.load_state_dict(torch.load(CKPT / "m_ft_resnet.pt", map_location="cpu")); model = model.to(FT.dev)
+        ap, lr, ep = old.val_AP, old.lr, int(old.best_epoch)
+        print(f"reusing m_ft_resnet checkpoint (lr={lr}, epoch {ep}, val AP={ap:.3f})", flush=True)
+    else:
+        best = None
+        for lr in (1e-4, 3e-4):
+            model, ap, ep = finetune_masamsa(idx, lr)
+            val_rows.append({"model": "m_ft_resnet", "lr": lr, "best_epoch": ep, "val_AP": ap})
+            if best is None or ap > best[1]:
+                best = (model, ap, lr, ep)
+            else:
+                del model
+        model, ap, lr, ep = best
+        torch.save(model.state_dict(), CKPT / "m_ft_resnet.pt")
     te_ds = Imgs([MB / f for f in idx.file[is_te]], ym[is_te], FT.eval_tf)
     m_te_ap = average_precision_score(ym[is_te], FT.predict(model, te_ds)[0])
     p_cal, _ = FT.predict(model, FT.Frames("train", tr_ft, FT.eval_tf))

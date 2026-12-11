@@ -1,0 +1,4 @@
+pair,balanced_accuracy
+Bambu vs YouTube test,0.9546666666666667
+Masamsa vs YouTube test,0.7228285984848485
+Bambu vs Masamsa,0.981904356060606

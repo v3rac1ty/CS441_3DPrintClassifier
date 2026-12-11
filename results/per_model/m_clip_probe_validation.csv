@@ -1,5 +1,5 @@
-model,C,val_AP,lr,best_epoch
-m_clip_probe,0.001,0.988611510208117,,
-m_clip_probe,0.01,0.9952222801608424,,
-m_clip_probe,0.1,0.9960519954459679,,
-m_clip_probe,1.0,0.9974076268787804,,
+model,C,val_AP
+m_clip_probe,0.001,0.988611510208117
+m_clip_probe,0.01,0.9952222801608424
+m_clip_probe,0.1,0.9960519954459679
+m_clip_probe,1.0,0.9974076268787804
