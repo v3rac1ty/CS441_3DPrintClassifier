@@ -12,6 +12,7 @@
 # usage: python src/lecture_extras.py          (everything)
 #        python src/lecture_extras.py domain   (only part 5, the t-SNE + separability)
 #        python src/lecture_extras.py types    (only part 4, after adding a model)
+#        python src/lecture_extras.py sizes    (only the model-size figure, after train_yolo.py and resnet_sizes.py)
 import json
 import warnings
 warnings.filterwarnings("ignore", category=RuntimeWarning)
@@ -108,6 +109,25 @@ def plot_tsne(pts):
     return fig
 
 
+def plot_sizes(yolo, resnet):
+    """test AP (with bootstrap CI) and Masamsa val AP vs number of parameters, for the YOLO26 and ResNet size sweeps"""
+    fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
+    for df, label, key, c, dy in ((resnet, "ResNet (fine-tuned on Masamsa)", "depth", "C5", -12), (yolo, "YOLO26-cls (fine-tuned on Masamsa)", "size", "C6", 4)):
+        ax[0].errorbar(df.params_M, df.test_AP, yerr=[df.test_AP - df.test_AP_lo, df.test_AP_hi - df.test_AP],
+                       marker="o", capsize=3, color=c, label=label)
+        for x, yv, k in zip(df.params_M, df.test_AP, df[key]):
+            ax[0].annotate(str(k), (x, yv), textcoords="offset points", xytext=(5, dy), fontsize=7, color=c)
+        ax[1].plot(df.params_M, df.masamsa_val_AP, marker="o", color=c, label=label)
+    ax[0].axhline(0.27, color="gray", ls="--", lw=1, label="chance (0.27)")
+    ax[0].set_ylabel("YouTube test AP (95% CI)"); ax[0].set_ylim(0, 1); ax[0].legend(fontsize=7, loc="lower right")
+    ax[1].set_ylabel("Masamsa validation AP"); ax[1].set_ylim(0.95, 1.0)
+    for a in ax:
+        a.set_xscale("log"); a.set_xlabel("parameters (millions)")
+    fig.suptitle("Model size: in-domain validation stays ~0.99, transfer to new cameras does not", fontsize=9)
+    fig.tight_layout()
+    return fig
+
+
 def save(fig, name):
     fig.savefig(RESULTS / f"{name}.png", dpi=150); plt.close(fig)
 
@@ -179,6 +199,9 @@ def main():
     zs_t = load_feature_block("test", te_prints, "clip_zs")[:, 0]
     Em = Xm[:, :-1]
     y_te = te_ft.y.values
+    if sys.argv[1:] == ["sizes"]:
+        save(plot_sizes(pd.read_csv(EX / "yolo_sizes.csv"), pd.read_csv(EX / "resnet_sizes.csv")), "fig_model_size")
+        return
     if sys.argv[1:] == ["domain"]:
         domain_gap(Eb, Em, Et, tr_ft, te_ft, idx)
         return

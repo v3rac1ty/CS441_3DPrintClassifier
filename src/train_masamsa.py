@@ -133,9 +133,14 @@ class Imgs(torch.utils.data.Dataset):
         return self.tf(Image.open(self.files[i]).convert("RGB")), self.ys[i]
 
 
-def finetune_masamsa(idx, lr, epochs=12, samples_per_epoch=4000):
+def finetune_masamsa(idx, lr, epochs=12, samples_per_epoch=4000, make_model=None):
+    """make_model: optional function returning a fresh 2-class network (default: ResNet-18)"""
     tr, va = idx[idx.split == "train"], idx[idx.split == "val"]
-    model = FT.build("full"); model.fc = nn.Linear(512, 2); model = model.to(FT.dev)
+    if make_model is None:
+        model = FT.build("full"); model.fc = nn.Linear(512, 2)
+    else:
+        model = make_model()
+    model = model.to(FT.dev)
     y = tr.label.values
     w = np.where(y == 1, 0.5 / (y == 1).sum(), 0.5 / (y == 0).sum())
     sampler = torch.utils.data.WeightedRandomSampler(w, samples_per_epoch, replacement=True)
